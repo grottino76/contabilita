@@ -220,12 +220,12 @@
                     <div class="flex items-center justify-between">
                         <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
                             <i data-lucide="plus-circle" class="w-5 h-5 text-indigo-600"></i>
-                            Nuova Registrazione
+                            <span>Nuova Registrazione</span>
                         </h3>
                     </div>
 
-                    <!-- Selettore Tipo Entrata / Uscita / Versamento Banca -->
-                    <div class="grid grid-cols-3 gap-1.5 p-1 bg-slate-100 rounded-xl">
+                    <!-- Selettore Tipo Entrata / Uscita -->
+                    <div id="terminal-type-switcher" class="grid grid-cols-3 gap-1.5 p-1 bg-slate-100 rounded-xl">
                         <button type="button" id="btn-type-income" onclick="setTxType('income')" class="py-2.5 px-2 rounded-lg font-bold text-xs sm:text-sm flex items-center justify-center gap-1 transition bg-emerald-600 text-white shadow-sm">
                             <i data-lucide="arrow-down-left" class="w-4 h-4 shrink-0"></i>
                             <span>INCASSO (+)</span>
@@ -234,9 +234,9 @@
                             <i data-lucide="arrow-up-right" class="w-4 h-4 shrink-0"></i>
                             <span>SPESA (-)</span>
                         </button>
-                        <button type="button" id="btn-type-deposit" onclick="setTxType('deposit')" class="py-2.5 px-2 rounded-lg font-bold text-xs sm:text-sm flex items-center justify-center gap-1 transition text-slate-600 hover:text-slate-900">
-                            <i data-lucide="landmark" class="w-4 h-4 shrink-0"></i>
-                            <span>IN BANCA</span>
+                        <button type="button" id="btn-type-shift" onclick="setTxType('shift')" class="py-2.5 px-2 rounded-lg font-bold text-xs sm:text-sm flex items-center justify-center gap-1 transition text-slate-600 hover:text-slate-900">
+                            <i data-lucide="clipboard-check" class="w-4 h-4 shrink-0"></i>
+                            <span>TURNO</span>
                         </button>
                     </div>
 
@@ -265,11 +265,10 @@
                                         <input type="number" step="0.01" min="0" id="tx-cash-amount" oninput="calculateVatPreview()" placeholder="0.00" class="w-full pl-7 pr-3 py-2 text-lg font-extrabold text-slate-900 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none">
                                     </div>
                                 </div>
-
-                                <div class="bg-white p-2.5 rounded-xl border border-emerald-200">
+                                <div class="bg-white p-2.5 rounded-xl border border-indigo-200">
                                     <label class="block text-[11px] font-bold text-slate-600 mb-1 flex items-center gap-1">
                                         <i data-lucide="credit-card" class="w-3.5 h-3.5 text-indigo-600"></i>
-                                        Incasso POS / Carta (€)
+                                        Incasso POS / Carte (€)
                                     </label>
                                     <div class="relative">
                                         <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-sm">€</span>
@@ -278,25 +277,25 @@
                                 </div>
                             </div>
 
-                            <div class="grid grid-cols-12 gap-2">
-                                <div class="col-span-4">
-                                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">Aliquota IVA</label>
-                                    <select id="tx-income-vat" onchange="calculateVatPreview()" class="w-full px-2.5 py-2.5 text-sm font-bold text-slate-800 bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-600 mb-1">Aliquota IVA %</label>
+                                    <select id="tx-income-vat" onchange="calculateVatPreview()" class="w-full px-3 py-2 text-sm font-bold text-slate-800 bg-white border border-slate-300 rounded-xl outline-none">
+                                        <option value="10" selected>10% (Gelateria / Cafè)</option>
                                         <option value="22">22%</option>
-                                        <option value="10" selected>10%</option>
                                         <option value="4">4%</option>
-                                        <option value="0">0% (Esente)</option>
+                                        <option value="0">0%</option>
                                     </select>
                                 </div>
-                                <div class="col-span-8">
-                                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">Categoria Incasso *</label>
-                                    <select id="tx-income-category" class="w-full px-3 py-2.5 text-sm font-medium text-slate-800 bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none"></select>
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-600 mb-1">Categoria Incasso</label>
+                                    <select id="tx-income-category" class="w-full px-3 py-2 text-sm font-semibold text-slate-800 bg-white border border-slate-300 rounded-xl outline-none"></select>
                                 </div>
                             </div>
 
                             <div>
                                 <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nota / Descrizione (facoltativa)</label>
-                                <input type="text" id="tx-income-desc" placeholder="Es. Chiusura cassa serale, Corrispettivi..." class="w-full px-3 py-2 text-sm text-slate-900 bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none">
+                                <input type="text" id="tx-income-desc" placeholder="Es. Chiusura giornata / Corrispettivi..." class="w-full px-3 py-2 text-sm text-slate-900 bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none">
                             </div>
                         </div>
 
@@ -314,16 +313,24 @@
                             <div id="expense-rows-container" class="space-y-3"></div>
                         </div>
 
-                        <!-- ==================== MODALITÀ VERSAMENTO CONTANTI IN BANCA ==================== -->
+                        <!-- ==================== MODALITÀ VERSAMENTO / PRELIEVO BANCA ==================== -->
                         <div id="deposit-bank-section" class="hidden space-y-3 bg-blue-50/60 p-3.5 rounded-2xl border border-blue-200">
                             <div class="flex items-center justify-between">
-                                <span class="text-xs font-bold uppercase text-blue-800">Versamento Contanti in Banca</span>
-                                <span class="text-[11px] text-blue-700 font-medium">Sottrae dalla cassa contanti</span>
+                                <span class="text-xs font-bold uppercase text-blue-800">Giroconto Cassa ↔ Banca</span>
+                                <span id="bank-transfer-hint" class="text-[11px] text-blue-700 font-medium">Sottrae dai contanti e versa in banca</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button type="button" id="btn-dir-to-bank" onclick="setBankTransferDir('to_bank')" class="py-2.5 px-2.5 rounded-xl text-xs font-bold bg-blue-600 text-white shadow-sm transition">
+                                    Versamento (Cassa → Banca)
+                                </button>
+                                <button type="button" id="btn-dir-to-cash" onclick="setBankTransferDir('to_cash')" class="py-2.5 px-2.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-blue-200 transition">
+                                    Prelievo (Banca → Cassa)
+                                </button>
                             </div>
                             <div class="bg-white p-3 rounded-xl border border-blue-200">
-                                <label class="block text-[11px] font-bold text-slate-600 mb-1 flex items-center gap-1">
+                                <label id="bank-transfer-amount-label" class="block text-[11px] font-bold text-slate-600 mb-1 flex items-center gap-1">
                                     <i data-lucide="banknote" class="w-3.5 h-3.5 text-blue-600"></i>
-                                    Importo Contanti Versati (€) *
+                                    Importo Contanti Versati in Banca (€) *
                                 </label>
                                 <div class="relative">
                                     <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-sm">€</span>
@@ -331,8 +338,62 @@
                                 </div>
                             </div>
                             <div>
-                                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nota / Distinta Versamento (facoltativa)</label>
-                                <input type="text" id="tx-deposit-desc" placeholder="Es. Versamento contanti cassa su c/c..." class="w-full px-3 py-2 text-sm text-slate-900 bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none">
+                                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nota / Distinta Operazione (facoltativa)</label>
+                                <input type="text" id="tx-deposit-desc" placeholder="Es. Versamento contanti cassa su c/c o fondo cassa..." class="w-full px-3 py-2 text-sm text-slate-900 bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none">
+                            </div>
+                        </div>
+
+                        <!-- ==================== MODALITÀ CAMBIO TURNO CONTROLLATO (NO CONTABILITÀ) ==================== -->
+                        <div id="shift-check-section" class="hidden space-y-3 bg-amber-50/60 p-3.5 rounded-2xl border border-amber-300">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold uppercase text-amber-900">Cambio Turno Controllato</span>
+                                <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-amber-200 text-amber-900">Solo Controllo</span>
+                            </div>
+                            <p class="text-[11px] text-amber-900/80">
+                                Check personale per tracciare chi ha chiuso il turno. <strong>Non entra in contabilità</strong> né nell'IVA.
+                            </p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Operatore uscente *</label>
+                                    <input type="text" id="shift-employee" placeholder="Es. Marco R." class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-amber-500">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Fascia Turno</label>
+                                    <select id="shift-slot" class="w-full px-3 py-2 text-sm font-semibold bg-white border border-slate-300 rounded-xl outline-none">
+                                        <option value="Mattina">Mattina</option>
+                                        <option value="Pomeriggio">Pomeriggio</option>
+                                        <option value="Sera / Chiusura">Sera / Chiusura</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Contanti contati (€) *</label>
+                                    <input type="number" step="0.01" min="0" id="shift-cash" placeholder="0.00" class="w-full px-3 py-2 text-sm font-extrabold bg-white border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-amber-500">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-700 mb-1">POS / Carte turno (€)</label>
+                                    <input type="number" step="0.01" min="0" id="shift-pos" placeholder="0.00" class="w-full px-3 py-2 text-sm font-extrabold bg-white border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-amber-500">
+                                </div>
+                            </div>
+                            <div class="bg-white border border-amber-200 rounded-xl p-3 space-y-2 text-xs text-slate-700">
+                                <div class="font-bold text-amber-900 uppercase text-[10px] tracking-wider">Checklist Obbligatoria Passaggio Turno</div>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" id="shift-chk-drawer" class="rounded text-amber-600">
+                                    <span>Cassetto contato e fondo cassa verificato</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" id="shift-chk-pos" class="rounded text-amber-600">
+                                    <span>Batch / totali POS stampati e quadrati</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" id="shift-chk-handover" class="rounded text-amber-600">
+                                    <span>Consegna effettuata al collega / responsabile</span>
+                                </label>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-semibold text-slate-700 mb-1">Note / Segnalazione errore</label>
+                                <input type="text" id="shift-note" placeholder="Es. Mancavano 5€ di resto / Scontrino annullato..." class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl outline-none">
                             </div>
                         </div>
 
@@ -408,14 +469,22 @@
                 </div>
 
                 <div class="no-print flex flex-wrap items-center gap-2">
-                    <select id="filter-period" onchange="renderDashboard()" class="bg-slate-50 border border-slate-300 text-slate-800 text-xs sm:text-sm font-semibold rounded-xl px-3 py-2.5 outline-none focus:ring-2 focus:ring-indigo-500">
+                    <select id="filter-period" onchange="handlePeriodFilterChange()" class="bg-slate-50 border border-slate-300 text-slate-800 text-xs sm:text-sm font-semibold rounded-xl px-3 py-2.5 outline-none focus:ring-2 focus:ring-indigo-500">
                         <option value="current-week">Settimana Corrente</option>
                         <option value="current-month" selected>Mese Corrente</option>
                         <option value="last-month">Mese Scorso</option>
                         <option value="current-quarter">Trimestre Corrente</option>
                         <option value="current-year">Anno Corrente</option>
+                        <option value="custom">Intervallo Date (Dal - Al)</option>
                         <option value="all">Tutto lo Storico</option>
                     </select>
+
+                    <div id="custom-date-range-box" class="hidden items-center gap-1.5 bg-slate-50 border border-slate-300 rounded-xl px-2.5 py-1.5">
+                        <span class="text-[11px] font-bold text-slate-500">Dal</span>
+                        <input type="date" id="filter-date-from" onchange="renderDashboard()" class="bg-transparent text-xs font-semibold text-slate-800 outline-none">
+                        <span class="text-[11px] font-bold text-slate-500">Al</span>
+                        <input type="date" id="filter-date-to" onchange="renderDashboard()" class="bg-transparent text-xs font-semibold text-slate-800 outline-none">
+                    </div>
 
                     <button onclick="printReport('dashboard')" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold px-3.5 py-2.5 rounded-xl flex items-center gap-1.5 transition btn-tactile shadow-sm">
                         <i data-lucide="printer" class="w-4 h-4"></i>
@@ -500,54 +569,149 @@
                     <p id="kpi-pos-detail" class="text-[11px] text-indigo-100 mt-1.5">Totale incassato con carte / POS nel periodo</p>
                 </div>
 
-                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Saldo Banca & Elettronico</span>
-                        <span class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
-                            <i data-lucide="building-2" class="w-4 h-4"></i>
-                        </span>
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Saldo Banca & Elettronico</span>
+                            <span class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+                                <i data-lucide="building-2" class="w-4 h-4"></i>
+                            </span>
+                        </div>
+                        <p id="kpi-bank-balance" class="text-2xl font-extrabold text-blue-700 mt-2">€ 0,00</p>
+                        <p id="kpi-bank-detail" class="text-[11px] text-slate-500 mt-1.5">Iniziale + POS + Versamenti Banca - Spese Banca</p>
                     </div>
-                    <p id="kpi-bank-balance" class="text-2xl font-extrabold text-blue-700 mt-2">€ 0,00</p>
-                    <p id="kpi-bank-detail" class="text-[11px] text-slate-500 mt-1.5">Iniziale + POS + Versamenti Banca - Spese Banca</p>
+                    <button type="button" onclick="openAdminBankTransferModal()" class="no-print mt-3 w-full py-2 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition btn-tactile">
+                        <i data-lucide="arrow-left-right" class="w-3.5 h-3.5"></i>
+                        <span>Versamento / Prelievo Banca</span>
+                    </button>
                 </div>
             </div>
 
-            <!-- Dettaglio per Singola Azienda -->
-            <div id="companies-breakdown-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
-
-            <!-- Prima Nota Consolidata -->
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                <div class="p-4 sm:p-5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
-                    <div>
-                        <h3 class="font-bold text-slate-900 text-base">Prima Nota Consolidata</h3>
-                        <p class="text-xs text-slate-500">Elenco unificato dei movimenti del periodo selezionato</p>
+            <!-- Banner Scadenzario Fatture Da Pagare -->
+            <div id="unpaid-invoices-banner" class="hidden bg-amber-50 border border-amber-300 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                        <i data-lucide="clock" class="w-5 h-5"></i>
                     </div>
-                    <div class="no-print flex flex-wrap items-center gap-2">
-                        <select id="filter-company" onchange="renderDashboard()" class="bg-slate-50 border border-slate-300 text-xs font-semibold rounded-xl px-3 py-2 outline-none">
+                    <div>
+                        <h4 class="text-sm font-extrabold text-amber-900">Scadenzario Fatture / Spese in Sospeso</h4>
+                        <p id="unpaid-invoices-summary" class="text-xs text-amber-800 mt-0.5">0 fatture da pagare</p>
+                    </div>
+                </div>
+                <button type="button" onclick="filterOnlyUnpaid()" class="no-print px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shrink-0 transition">
+                    Mostra Solo Da Pagare
+                </button>
+            </div>
+
+            <!-- Dettaglio delle 3 Aziende a Confronto -->
+            <div id="companies-breakdown-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-4"></div>
+
+            <!-- Registro Cambio Turno Controllato (Tracciabilità Errori - NO Contabilità) -->
+            <div class="bg-white rounded-2xl shadow-sm border border-amber-200 overflow-hidden">
+                <div class="p-4 sm:p-5 border-b border-amber-100 bg-amber-50/40 flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
+                            <i data-lucide="clipboard-check" class="w-5 h-5 text-amber-600"></i>
+                            <span>Registro Cambio Turno Controllato (Solo Verifica)</span>
+                        </h3>
+                        <p class="text-xs text-slate-500">Controllo personale dei dipendenti per individuare chi ha commesso errori. Non influisce su bilanci o IVA.</p>
+                    </div>
+                    <span id="shift-checks-count" class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-200">0 check</span>
+                </div>
+                <div id="shift-checks-list" class="divide-y divide-slate-100 max-h-72 overflow-y-auto"></div>
+            </div>
+
+            <!-- Riepilogo Analitico per Categoria & Per Fornitore -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="p-4 border-b border-slate-100">
+                        <h3 class="font-bold text-slate-900 text-sm sm:text-base">Riepilogo per Categoria Contabile</h3>
+                        <p class="text-xs text-slate-500">Totali incassi e spese suddivisi per voce nel periodo</p>
+                    </div>
+                    <div class="overflow-x-auto max-h-72">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-slate-50 text-slate-500 uppercase text-[10px]">
+                                <tr>
+                                    <th class="py-2 px-3">Categoria</th>
+                                    <th class="py-2 px-3 text-center">Mov.</th>
+                                    <th class="py-2 px-3 text-right">Imponibile</th>
+                                    <th class="py-2 px-3 text-right">Totale</th>
+                                </tr>
+                            </thead>
+                            <tbody id="analytics-categories-body" class="divide-y divide-slate-100"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="p-4 border-b border-slate-100">
+                        <h3 class="font-bold text-slate-900 text-sm sm:text-base">Riepilogo Acquisti per Fornitore</h3>
+                        <p class="text-xs text-slate-500">Totale fatturato e importi ancora da saldare per fornitore</p>
+                    </div>
+                    <div class="overflow-x-auto max-h-72">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-slate-50 text-slate-500 uppercase text-[10px]">
+                                <tr>
+                                    <th class="py-2 px-3">Fornitore</th>
+                                    <th class="py-2 px-3 text-center">Doc.</th>
+                                    <th class="py-2 px-3 text-right">Sospeso</th>
+                                    <th class="py-2 px-3 text-right">Totale</th>
+                                </tr>
+                            </thead>
+                            <tbody id="analytics-suppliers-body" class="divide-y divide-slate-100"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabella Prima Nota Consolidata con Filtri -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="p-4 sm:p-5 border-b border-slate-100 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-base">Prima Nota Unificata (Tutte le Aziende)</h3>
+                            <p class="text-xs text-slate-500">Filtra, controlla, salda fatture o modifica qualsiasi registrazione</p>
+                        </div>
+                    </div>
+                    <div class="no-print grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+                        <select id="filter-company" onchange="renderDashboard()" class="bg-slate-50 border border-slate-300 rounded-xl px-2.5 py-2 text-xs font-semibold text-slate-800 outline-none">
                             <option value="all">Tutte le Aziende</option>
                             <option value="1" class="comp-name-1">Azienda 1</option>
                             <option value="2" class="comp-name-2">Azienda 2</option>
                             <option value="3" class="comp-name-3">Azienda 3</option>
                         </select>
-                        <select id="filter-type" onchange="renderDashboard()" class="bg-slate-50 border border-slate-300 text-xs font-semibold rounded-xl px-3 py-2 outline-none">
-                            <option value="all">Tutti i Movimenti</option>
+                        <select id="filter-type" onchange="renderDashboard()" class="bg-slate-50 border border-slate-300 rounded-xl px-2.5 py-2 text-xs font-semibold text-slate-800 outline-none">
+                            <option value="all">Tutti i Tipi</option>
                             <option value="income">Solo Incassi (+)</option>
                             <option value="expense">Solo Spese (-)</option>
-                            <option value="deposit">Solo Versamenti in Banca</option>
+                            <option value="deposit">Solo Versamenti / Prelievi</option>
                         </select>
-                        <select id="filter-category" onchange="renderDashboard()" class="bg-slate-50 border border-slate-300 text-xs font-semibold rounded-xl px-3 py-2 outline-none">
+                        <select id="filter-payment" onchange="renderDashboard()" class="bg-slate-50 border border-slate-300 rounded-xl px-2.5 py-2 text-xs font-semibold text-slate-800 outline-none">
+                            <option value="all">Tutti i Pagamenti</option>
+                            <option value="Contanti">Contanti</option>
+                            <option value="POS / Carta">POS / Carta</option>
+                            <option value="Bonifico">Bonifico</option>
+                            <option value="Assegno / RiBa">Assegno / Ri.Ba.</option>
+                        </select>
+                        <select id="filter-status" onchange="renderDashboard()" class="bg-slate-50 border border-slate-300 rounded-xl px-2.5 py-2 text-xs font-semibold text-slate-800 outline-none">
+                            <option value="all">Tutti gli Stati</option>
+                            <option value="paid">Pagati / Incassati</option>
+                            <option value="unpaid">Da Pagare (Sospesi)</option>
+                        </select>
+                        <select id="filter-category" onchange="renderDashboard()" class="bg-slate-50 border border-slate-300 rounded-xl px-2.5 py-2 text-xs font-semibold text-slate-800 outline-none">
                             <option value="all">Tutte le Categorie</option>
                         </select>
-                        <input type="search" id="filter-search" oninput="renderDashboard()" placeholder="Cerca fornitore, fattura, nota..." class="bg-slate-50 border border-slate-300 text-xs rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-indigo-500">
+                        <input type="text" id="filter-search" oninput="renderDashboard()" placeholder="Cerca fornitore, fattura, nota..." class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-800 outline-none focus:ring-2 focus:ring-indigo-500">
                     </div>
                 </div>
+
                 <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse text-sm">
-                        <thead>
-                            <tr class="bg-slate-50 text-slate-500 text-[11px] uppercase border-b border-slate-200">
+                    <table class="w-full text-left text-xs sm:text-sm">
+                        <thead class="bg-slate-50 text-slate-500 uppercase text-[11px] border-b border-slate-200">
+                            <tr>
                                 <th class="py-3 px-4">Data</th>
                                 <th class="py-3 px-4">Azienda</th>
-                                <th class="py-3 px-4">Descrizione</th>
+                                <th class="py-3 px-4">Fornitore / Descrizione</th>
                                 <th class="py-3 px-4">Categoria</th>
                                 <th class="py-3 px-4">Pagamento</th>
                                 <th class="py-3 px-4 text-right">Imponibile</th>
@@ -559,263 +723,13 @@
                         <tbody id="consolidated-table-body" class="divide-y divide-slate-100"></tbody>
                     </table>
                 </div>
-                <div id="dashboard-empty-state" class="hidden p-10 text-center space-y-1">
-                    <p class="text-sm font-semibold text-slate-700">Nessun movimento trovato</p>
-                    <p class="text-xs text-slate-400">Prova a cambiare periodo o filtri.</p>
-                </div>
-            </div>
 
-            <!-- Sezione Riepilogo Suddiviso Entrate / Spese per Stampa PDF Professionale -->
-            <div id="print-split-summary" class="hidden print:block space-y-6 pt-4">
-                <div>
-                    <h3 class="text-sm font-extrabold uppercase tracking-wider text-emerald-800 border-b-2 border-emerald-600 pb-1 mb-2">1. Elenco Dettagliato Incassi (+) del Periodo</h3>
-                    <table class="w-full text-left border-collapse">
-                        <thead>
-                            <tr class="bg-emerald-50 text-emerald-900 text-[10px] uppercase">
-                                <th class="py-2 px-2">Data</th>
-                                <th class="py-2 px-2">Azienda</th>
-                                <th class="py-2 px-2">Descrizione</th>
-                                <th class="py-2 px-2">Categoria</th>
-                                <th class="py-2 px-2">Pagamento</th>
-                                <th class="py-2 px-2 text-right">Imponibile</th>
-                                <th class="py-2 px-2 text-right">IVA</th>
-                                <th class="py-2 px-2 text-right">Totale</th>
-                            </tr>
-                        </thead>
-                        <tbody id="print-incomes-body"></tbody>
-                    </table>
-                </div>
-
-                <div>
-                    <h3 class="text-sm font-extrabold uppercase tracking-wider text-rose-800 border-b-2 border-rose-600 pb-1 mb-2">2. Elenco Dettagliato Spese (-) del Periodo</h3>
-                    <table class="w-full text-left border-collapse">
-                        <thead>
-                            <tr class="bg-rose-50 text-rose-900 text-[10px] uppercase">
-                                <th class="py-2 px-2">Data</th>
-                                <th class="py-2 px-2">Azienda</th>
-                                <th class="py-2 px-2">Fornitore / Fattura</th>
-                                <th class="py-2 px-2">Categoria</th>
-                                <th class="py-2 px-2">Pagamento</th>
-                                <th class="py-2 px-2 text-right">Imponibile</th>
-                                <th class="py-2 px-2 text-right">IVA</th>
-                                <th class="py-2 px-2 text-right">Totale</th>
-                            </tr>
-                        </thead>
-                        <tbody id="print-expenses-body"></tbody>
-                    </table>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== VISTA 3: IMPOSTAZIONI, FIREBASE & LINK CELLULARI (PROTETTA DA PIN) ==================== -->
-        <section id="view-settings" class="hidden space-y-6 fade-in">
-            <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                    <h2 class="text-xl font-extrabold text-slate-900">Impostazioni & Sincronizzazione Multi-Cellulare</h2>
-                    <p class="text-xs sm:text-sm text-slate-500">Configura i nomi delle 3 aziende, i saldi iniziali, il Cloud Firebase e i link per i 3 telefoni.</p>
-                </div>
-                <button type="button" onclick="switchView('dashboard')" class="self-start sm:self-auto px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center gap-1.5 transition">
-                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
-                    <span>Torna alla Dashboard</span>
-                </button>
-            </div>
-
-            <!-- Anagrafica 3 Aziende -->
-            <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
-                <div>
-                    <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
-                        <i data-lucide="building-2" class="w-5 h-5 text-indigo-600"></i>
-                        Anagrafica delle 3 Aziende / Sedi
-                    </h3>
-                    <p class="text-xs text-slate-500">Personalizza nome e Partita IVA di ciascuna attività.</p>
-                </div>
-                <form onsubmit="saveCompaniesSettings(event)" class="space-y-4">
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <div class="p-4 rounded-xl bg-blue-50/50 border border-blue-200 space-y-2.5">
-                            <span class="text-xs font-extrabold uppercase text-blue-700">Azienda 1 (Terminale Blu)</span>
-                            <div>
-                                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nome Attività *</label>
-                                <input type="text" id="set-comp-1-name" required class="w-full px-3 py-2 text-sm font-bold bg-white border border-slate-300 rounded-xl outline-none">
-                            </div>
-                            <div>
-                                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Partita IVA</label>
-                                <input type="text" id="set-comp-1-piva" class="w-full px-3 py-2 text-xs font-mono bg-white border border-slate-300 rounded-xl outline-none">
-                            </div>
-                        </div>
-
-                        <div class="p-4 rounded-xl bg-emerald-50/50 border border-emerald-200 space-y-2.5">
-                            <span class="text-xs font-extrabold uppercase text-emerald-700">Azienda 2 (Terminale Verde)</span>
-                            <div>
-                                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nome Attività *</label>
-                                <input type="text" id="set-comp-2-name" required class="w-full px-3 py-2 text-sm font-bold bg-white border border-slate-300 rounded-xl outline-none">
-                            </div>
-                            <div>
-                                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Partita IVA</label>
-                                <input type="text" id="set-comp-2-piva" class="w-full px-3 py-2 text-xs font-mono bg-white border border-slate-300 rounded-xl outline-none">
-                            </div>
-                        </div>
-
-                        <div class="p-4 rounded-xl bg-amber-50/50 border border-amber-200 space-y-2.5">
-                            <span class="text-xs font-extrabold uppercase text-amber-700">Azienda 3 (Terminale Ambra)</span>
-                            <div>
-                                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nome Attività *</label>
-                                <input type="text" id="set-comp-3-name" required class="w-full px-3 py-2 text-sm font-bold bg-white border border-slate-300 rounded-xl outline-none">
-                            </div>
-                            <div>
-                                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Partita IVA</label>
-                                <input type="text" id="set-comp-3-piva" class="w-full px-3 py-2 text-xs font-mono bg-white border border-slate-300 rounded-xl outline-none">
-                            </div>
-                        </div>
+                <div id="dashboard-empty-state" class="hidden p-10 text-center space-y-2">
+                    <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto">
+                        <i data-lucide="search-x" class="w-6 h-6"></i>
                     </div>
-                    <button type="submit" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm rounded-xl transition btn-tactile">
-                        Salva Nomi Aziende
-                    </button>
-                </form>
-            </div>
-
-            <!-- Saldi Iniziali Cassa & Banca -->
-            <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
-                <div>
-                    <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
-                        <i data-lucide="landmark" class="w-5 h-5 text-emerald-600"></i>
-                        Saldi Iniziali (Cassa Contanti & Conto Banca)
-                    </h3>
-                    <p class="text-xs text-slate-500">Inserisci le giacenze iniziali di partenza: verranno sommate automaticamente nel riepilogo generale.</p>
-                </div>
-                <form onsubmit="saveInitialBalances(event)" class="space-y-4">
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
-                            <span class="text-xs font-extrabold text-slate-800 comp-name-1">Azienda 1</span>
-                            <div class="grid grid-cols-2 gap-2">
-                                <div>
-                                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">Cassa Iniziale (€)</label>
-                                    <input type="number" step="0.01" id="init-bal-1-cash" class="w-full px-2.5 py-2 text-sm font-bold bg-white border border-slate-300 rounded-xl outline-none">
-                                </div>
-                                <div>
-                                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">Banca Iniziale (€)</label>
-                                    <input type="number" step="0.01" id="init-bal-1-bank" class="w-full px-2.5 py-2 text-sm font-bold bg-white border border-slate-300 rounded-xl outline-none">
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
-                            <span class="text-xs font-extrabold text-slate-800 comp-name-2">Azienda 2</span>
-                            <div class="grid grid-cols-2 gap-2">
-                                <div>
-                                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">Cassa Iniziale (€)</label>
-                                    <input type="number" step="0.01" id="init-bal-2-cash" class="w-full px-2.5 py-2 text-sm font-bold bg-white border border-slate-300 rounded-xl outline-none">
-                                </div>
-                                <div>
-                                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">Banca Iniziale (€)</label>
-                                    <input type="number" step="0.01" id="init-bal-2-bank" class="w-full px-2.5 py-2 text-sm font-bold bg-white border border-slate-300 rounded-xl outline-none">
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
-                            <span class="text-xs font-extrabold text-slate-800 comp-name-3">Azienda 3</span>
-                            <div class="grid grid-cols-2 gap-2">
-                                <div>
-                                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">Cassa Iniziale (€)</label>
-                                    <input type="number" step="0.01" id="init-bal-3-cash" class="w-full px-2.5 py-2 text-sm font-bold bg-white border border-slate-300 rounded-xl outline-none">
-                                </div>
-                                <div>
-                                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">Banca Iniziale (€)</label>
-                                    <input type="number" step="0.01" id="init-bal-3-bank" class="w-full px-2.5 py-2 text-sm font-bold bg-white border border-slate-300 rounded-xl outline-none">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <button type="submit" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-xl transition btn-tactile">
-                        Salva Saldi Iniziali
-                    </button>
-                </form>
-            </div>
-
-            <!-- Link Dedicati per i 3 Cellulari dei Dipendenti -->
-            <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
-                <div>
-                    <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
-                        <i data-lucide="smartphone" class="w-5 h-5 text-blue-600"></i>
-                        Link Dedicati per i 3 Cellulari (Solo Inserimento Dipendenti)
-                    </h3>
-                    <p class="text-xs text-slate-500">Copia e invia ciascun link al rispettivo telefono: aprirà solo quella sede senza mostrare saldi o storico contabile.</p>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-                    <div class="p-4 rounded-xl border border-blue-200 bg-blue-50/40 flex items-center justify-between gap-2">
-                        <div class="min-w-0">
-                            <span class="text-[11px] font-bold uppercase text-blue-700 block">Cellulare 1</span>
-                            <span class="font-bold text-sm text-slate-900 truncate block comp-name-1">Azienda 1</span>
-                        </div>
-                        <button type="button" onclick="copyDeviceLink('1')" class="shrink-0 px-3 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl flex items-center gap-1.5 transition btn-tactile">
-                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                            <span>Copia Link</span>
-                        </button>
-                    </div>
-                    <div class="p-4 rounded-xl border border-emerald-200 bg-emerald-50/40 flex items-center justify-between gap-2">
-                        <div class="min-w-0">
-                            <span class="text-[11px] font-bold uppercase text-emerald-700 block">Cellulare 2</span>
-                            <span class="font-bold text-sm text-slate-900 truncate block comp-name-2">Azienda 2</span>
-                        </div>
-                        <button type="button" onclick="copyDeviceLink('2')" class="shrink-0 px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl flex items-center gap-1.5 transition btn-tactile">
-                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                            <span>Copia Link</span>
-                        </button>
-                    </div>
-                    <div class="p-4 rounded-xl border border-amber-200 bg-amber-50/40 flex items-center justify-between gap-2">
-                        <div class="min-w-0">
-                            <span class="text-[11px] font-bold uppercase text-amber-700 block">Cellulare 3</span>
-                            <span class="font-bold text-sm text-slate-900 truncate block comp-name-3">Azienda 3</span>
-                        </div>
-                        <button type="button" onclick="copyDeviceLink('3')" class="shrink-0 px-3 py-2 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold rounded-xl flex items-center gap-1.5 transition btn-tactile">
-                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                            <span>Copia Link</span>
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Sicurezza PIN Amministratore -->
-            <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
-                <div>
-                    <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
-                        <i data-lucide="shield-check" class="w-5 h-5 text-indigo-600"></i>
-                        Sicurezza & PIN Amministratore
-                    </h3>
-                    <p class="text-xs text-slate-500">Modifica il codice PIN necessario per visualizzare i saldi, lo storico e la Dashboard Generale.</p>
-                </div>
-                <form onsubmit="updateAdminPin(event)" class="flex flex-col sm:flex-row gap-2 max-w-md">
-                    <input type="text" inputmode="numeric" pattern="[0-9]{4,8}" maxlength="8" id="new-admin-pin" required placeholder="Nuovo PIN (4-8 cifre)" class="flex-grow bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-bold tracking-widest outline-none focus:ring-2 focus:ring-indigo-500">
-                    <button type="submit" class="bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm px-4 py-2.5 rounded-xl transition btn-tactile">
-                        Aggiorna PIN
-                    </button>
-                </form>
-            </div>
-
-            <!-- Sincronizzazione Multi-Cellulare Firebase -->
-            <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <div>
-                        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
-                            <i data-lucide="cloud" class="w-5 h-5 text-indigo-600"></i>
-                            Sincronizzazione Multi-Cellulare (Database Firebase)
-                        </h3>
-                        <p class="text-xs text-slate-500">Incolla il blocco <code class="bg-slate-100 px-1 rounded">firebaseConfig</code> per sincronizzare i 4 dispositivi in tempo reale.</p>
-                    </div>
-                    <span id="firebase-current-mode" class="text-xs font-semibold text-amber-600">Stato: Verifica...</span>
-                </div>
-                <textarea id="firebase-config-input" rows="4" placeholder='Incolla qui { apiKey: "...", authDomain: "...", projectId: "...", ... }' class="w-full p-3 text-xs font-mono bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
-                <div class="flex flex-wrap items-center gap-2">
-                    <button type="button" onclick="saveFirebaseConfig()" class="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold rounded-xl transition btn-tactile">
-                        Connetti & Sincronizza Cloud
-                    </button>
-                    <button type="button" onclick="downloadConfiguredHtml()" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold rounded-xl flex items-center gap-1.5 transition btn-tactile">
-                        <i data-lucide="download" class="w-4 h-4"></i>
-                        <span>Scarica index.html Definitivo</span>
-                    </button>
-                    <button type="button" onclick="resetFirebaseConfig()" class="px-3.5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl transition">
-                        Scollega Cloud
-                    </button>
+                    <p class="text-sm font-semibold text-slate-700">Nessun movimento trovato con questi filtri</p>
+                    <p class="text-xs text-slate-400">Prova a cambiare il periodo o a rimuovere i filtri di ricerca.</p>
                 </div>
             </div>
 
@@ -849,65 +763,258 @@
                 </div>
                 <div id="suppliers-list-container" class="flex flex-wrap gap-2"></div>
             </div>
+
+            <!-- Backup & Ripristino Completo JSON -->
+            <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                        <i data-lucide="database-backup" class="w-5 h-5 text-indigo-600"></i>
+                        Backup & Ripristino Archivio Completo (.JSON)
+                    </h3>
+                    <p class="text-xs text-slate-500">Esporta una copia di sicurezza completa di movimenti, fornitori, saldi iniziali e configurazioni, oppure ripristina un backup precedente.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-3">
+                    <button type="button" onclick="exportFullBackupJSON()" class="px-4 py-2.5 bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold rounded-xl flex items-center gap-2 transition btn-tactile">
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                        <span>Scarica Backup Completo (.json)</span>
+                    </button>
+                    <label class="px-4 py-2.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs sm:text-sm font-bold rounded-xl flex items-center gap-2 cursor-pointer transition btn-tactile">
+                        <i data-lucide="upload" class="w-4 h-4"></i>
+                        <span>Ripristina da File Backup (.json)</span>
+                        <input type="file" accept=".json,application/json" onchange="importFullBackupJSON(event)" class="hidden">
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VISTA 3: IMPOSTAZIONI & SYNC CLOUD ==================== -->
+        <section id="view-settings" class="hidden space-y-6 fade-in">
+            <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-200 flex items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-xl font-extrabold text-slate-900">Impostazioni & Sincronizzazione Cloud</h2>
+                    <p class="text-xs sm:text-sm text-slate-500">Configura Firebase, i saldi iniziali, il PIN e i terminali delle 3 aziende.</p>
+                </div>
+                <button type="button" onclick="switchView('dashboard')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold">
+                    ← Torna alla Dashboard
+                </button>
+            </div>
+
+            <!-- Anagrafica 3 Aziende -->
+            <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900">Anagrafica delle 3 Aziende / Sedi</h3>
+                    <p class="text-xs text-slate-500">I nomi aggiornati compaiono in tempo reale su tutti i cellulari.</p>
+                </div>
+                <form onsubmit="saveCompaniesSettings(event)" class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="p-4 rounded-xl bg-blue-50/50 border border-blue-200 space-y-2.5">
+                            <span class="text-xs font-extrabold uppercase text-blue-700">Azienda 1</span>
+                            <input type="text" id="set-comp-1-name" required placeholder="Nome Azienda 1" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold">
+                            <input type="text" id="set-comp-1-piva" placeholder="Partita IVA (opzionale)" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs font-mono">
+                        </div>
+                        <div class="p-4 rounded-xl bg-emerald-50/50 border border-emerald-200 space-y-2.5">
+                            <span class="text-xs font-extrabold uppercase text-emerald-700">Azienda 2</span>
+                            <input type="text" id="set-comp-2-name" required placeholder="Nome Azienda 2" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold">
+                            <input type="text" id="set-comp-2-piva" placeholder="Partita IVA (opzionale)" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs font-mono">
+                        </div>
+                        <div class="p-4 rounded-xl bg-amber-50/50 border border-amber-200 space-y-2.5">
+                            <span class="text-xs font-extrabold uppercase text-amber-700">Azienda 3</span>
+                            <input type="text" id="set-comp-3-name" required placeholder="Nome Azienda 3" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold">
+                            <input type="text" id="set-comp-3-piva" placeholder="Partita IVA (opzionale)" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs font-mono">
+                        </div>
+                    </div>
+                    <button type="submit" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm rounded-xl transition btn-tactile">
+                        Salva Nomi Aziende
+                    </button>
+                </form>
+            </div>
+
+            <!-- Saldi Iniziali Cassa e Banca -->
+            <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900">Saldi Iniziali (Cassa Contanti & Conto Banca)</h3>
+                    <p class="text-xs text-slate-500">Inserisci la giacenza iniziale di ciascuna sede per avere il saldo cassa e banca sempre allineato.</p>
+                </div>
+                <form onsubmit="saveInitialBalances(event)" class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+                            <span class="text-xs font-extrabold uppercase text-blue-700 comp-name-1">Azienda 1</span>
+                            <div>
+                                <label class="block text-[11px] font-semibold text-slate-500 mb-1">Cassa Contanti Iniziale (€)</label>
+                                <input type="number" step="0.01" id="init-bal-1-cash" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-semibold text-slate-500 mb-1">Conto Banca Iniziale (€)</label>
+                                <input type="number" step="0.01" id="init-bal-1-bank" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold">
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+                            <span class="text-xs font-extrabold uppercase text-emerald-700 comp-name-2">Azienda 2</span>
+                            <div>
+                                <label class="block text-[11px] font-semibold text-slate-500 mb-1">Cassa Contanti Iniziale (€)</label>
+                                <input type="number" step="0.01" id="init-bal-2-cash" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-semibold text-slate-500 mb-1">Conto Banca Iniziale (€)</label>
+                                <input type="number" step="0.01" id="init-bal-2-bank" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold">
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+                            <span class="text-xs font-extrabold uppercase text-amber-700 comp-name-3">Azienda 3</span>
+                            <div>
+                                <label class="block text-[11px] font-semibold text-slate-500 mb-1">Cassa Contanti Iniziale (€)</label>
+                                <input type="number" step="0.01" id="init-bal-3-cash" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-semibold text-slate-500 mb-1">Conto Banca Iniziale (€)</label>
+                                <input type="number" step="0.01" id="init-bal-3-bank" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold">
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-xl transition btn-tactile">
+                        Salva Saldi Iniziali
+                    </button>
+                </form>
+            </div>
+
+            <!-- Link Dedicati ai 3 Terminali Dipendenti -->
+            <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900">Accesso Dedicato per i 3 Cellulari (Dipendenti)</h3>
+                    <p class="text-xs text-slate-500">Ogni link apre il telefono bloccato sulla singola azienda (solo inserimento, senza visibilità di totali o storico).</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="p-4 rounded-xl border border-blue-200 bg-blue-50/40 flex items-center justify-between gap-2">
+                        <span class="font-bold text-sm text-slate-800 comp-name-1">Azienda 1</span>
+                        <button type="button" onclick="copyDeviceLink('1')" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-lg">Copia Link</button>
+                    </div>
+                    <div class="p-4 rounded-xl border border-emerald-200 bg-emerald-50/40 flex items-center justify-between gap-2">
+                        <span class="font-bold text-sm text-slate-800 comp-name-2">Azienda 2</span>
+                        <button type="button" onclick="copyDeviceLink('2')" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg">Copia Link</button>
+                    </div>
+                    <div class="p-4 rounded-xl border border-amber-200 bg-amber-50/40 flex items-center justify-between gap-2">
+                        <span class="font-bold text-sm text-slate-800 comp-name-3">Azienda 3</span>
+                        <button type="button" onclick="copyDeviceLink('3')" class="px-3 py-1.5 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold rounded-lg">Copia Link</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sincronizzazione Multi-Cellulare Firebase -->
+            <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900">Sincronizzazione Multi-Cellulare (Database Firebase)</h3>
+                    <p id="firebase-current-mode" class="text-xs font-semibold text-amber-600 mt-0.5">Stato: Verifica connessione...</p>
+                </div>
+                <textarea id="firebase-config-input" rows="4" placeholder='Incolla qui firebaseConfig = { apiKey: "...", authDomain: "...", projectId: "..." }' class="w-full bg-slate-50 border border-slate-300 rounded-xl p-3 text-xs font-mono outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                <div class="flex flex-wrap gap-2.5">
+                    <button type="button" onclick="saveFirebaseConfig()" class="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold rounded-xl">
+                        Connetti & Sincronizza Cloud
+                    </button>
+                    <button type="button" onclick="downloadConfiguredHtml()" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold rounded-xl">
+                        Scarica index.html Definitivo
+                    </button>
+                    <button type="button" onclick="resetFirebaseConfig()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold rounded-xl">
+                        Scollega Cloud
+                    </button>
+                </div>
+            </div>
+
+            <!-- Sicurezza PIN Amministratore -->
+            <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-200 space-y-3">
+                <h3 class="text-lg font-bold text-slate-900">Sicurezza & PIN Amministratore</h3>
+                <form onsubmit="updateAdminPin(event)" class="flex flex-col sm:flex-row gap-2 max-w-md">
+                    <input type="password" inputmode="numeric" minlength="4" maxlength="8" id="new-admin-pin" required placeholder="Nuovo PIN (4-8 cifre)" class="flex-grow bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-bold outline-none">
+                    <button type="submit" class="px-4 py-2.5 bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold rounded-xl">Aggiorna PIN</button>
+                </form>
+            </div>
         </section>
 
     </main>
 
     <!-- ==================== MODAL INSTALLAZIONE APP PWA SUL CELLULARE ==================== -->
     <div id="install-pwa-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-5 shadow-xl fade-in">
-            <div class="flex items-start justify-between gap-3">
-                <div class="flex items-center gap-3">
-                    <div id="install-modal-icon" class="w-12 h-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-md">
-                        <i data-lucide="smartphone" class="w-6 h-6"></i>
-                    </div>
-                    <div>
-                        <h3 id="install-modal-title" class="font-extrabold text-slate-900 text-lg">Installa App sul Cellulare</h3>
-                        <p id="install-modal-subtitle" class="text-xs text-slate-500">Icona dedicata nella schermata Home</p>
-                    </div>
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 shadow-xl fade-in">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div>
+                    <h3 id="install-modal-title" class="font-extrabold text-slate-900 text-lg">Installa Contabilità Ordinaria</h3>
+                    <p id="install-modal-subtitle" class="text-xs text-slate-500">Aggiungi l'app alla schermata Home del telefono</p>
                 </div>
-                <button onclick="closeInstallPwaModal()" class="text-slate-400 hover:text-slate-600 p-1">
+                <button type="button" onclick="closeInstallPwaModal()" class="text-slate-400 hover:text-slate-600 p-1">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
-
-            <div id="install-native-box" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-4 space-y-3">
-                <p class="text-xs text-emerald-900 font-medium">Il tuo dispositivo supporta l'installazione diretta con un tocco:</p>
-                <button type="button" onclick="triggerNativePwaInstall()" class="w-full py-3 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-xl shadow-sm flex items-center justify-center gap-2 transition btn-tactile">
-                    <i data-lucide="download" class="w-4 h-4"></i>
-                    <span>Installa Subito sulla Schermata Home</span>
+            <div id="install-native-box" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 text-center space-y-2">
+                <p class="text-xs font-semibold text-emerald-900">Installazione rapida disponibile su questo dispositivo!</p>
+                <button type="button" onclick="triggerNativePwaInstall()" class="w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold rounded-xl">
+                    Installa Ora sulla Schermata Home
                 </button>
             </div>
-
-            <div class="space-y-3 text-xs text-slate-700">
-                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-                    <p class="font-bold text-slate-900 flex items-center gap-1.5">
-                        <i data-lucide="compass" class="w-4 h-4 text-blue-600"></i>
-                        Su iPhone / iPad (Safari):
-                    </p>
-                    <ol class="list-decimal list-inside space-y-1 text-slate-600">
-                        <li>Tocca il tasto <strong>Condividi</strong> (quadrato con freccia verso l'alto) in basso.</li>
-                        <li>Scorri e tocca <strong>"Aggiungi alla schermata Home"</strong>.</li>
-                        <li>Premi <strong>Aggiungi</strong> in alto a destra.</li>
-                    </ol>
+            <div class="space-y-2.5 text-xs text-slate-700">
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                    <strong class="block text-slate-900 mb-1">Su iPhone (Safari):</strong>
+                    Tocca l'icona <strong>Condividi</strong> (quadrato con freccia verso l'alto in basso) e scegli <strong>"Aggiungi alla schermata Home"</strong>.
                 </div>
-
-                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-                    <p class="font-bold text-slate-900 flex items-center gap-1.5">
-                        <i data-lucide="chrome" class="w-4 h-4 text-emerald-600"></i>
-                        Su Android (Chrome):
-                    </p>
-                    <ol class="list-decimal list-inside space-y-1 text-slate-600">
-                        <li>Tocca il menu <strong>⋮ (3 puntini)</strong> in alto a destra nel browser.</li>
-                        <li>Seleziona <strong>"Installa app"</strong> oppure <strong>"Aggiungi a schermata Home"</strong>.</li>
-                        <li>Conferma premendo <strong>Installa</strong>.</li>
-                    </ol>
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                    <strong class="block text-slate-900 mb-1">Su Android (Chrome):</strong>
+                    Tocca i <strong>3 puntini</strong> in alto a destra e scegli <strong>"Aggiungi a schermata Home"</strong> o <strong>"Installa app"</strong>.
                 </div>
             </div>
+            <button type="button" onclick="closeInstallPwaModal()" class="w-full py-2.5 bg-slate-900 text-white text-sm font-bold rounded-xl">Chiudi</button>
+        </div>
+    </div>
 
-            <button type="button" onclick="closeInstallPwaModal()" class="w-full py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm rounded-xl">
-                Ho capito
-            </button>
+    <!-- ==================== MODAL GIROCONTO CASSA <-> BANCA (SOLO AMMINISTRATORE) ==================== -->
+    <div id="admin-bank-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 space-y-4 shadow-2xl fade-in">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div>
+                    <h3 class="font-extrabold text-slate-900 text-lg">Versamento / Prelievo Banca</h3>
+                    <p class="text-xs text-slate-500">Operazione riservata all'Amministratore (unica o per singola sede)</p>
+                </div>
+                <button type="button" onclick="closeAdminBankTransferModal()" class="text-slate-400 hover:text-slate-600 p-1">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form onsubmit="handleAdminBankTransfer(event)" class="space-y-3.5">
+                <div class="grid grid-cols-2 gap-2">
+                    <button type="button" id="adm-dir-to-bank" onclick="setAdminBankDir('to_bank')" class="py-2.5 px-2.5 rounded-xl text-xs font-bold bg-blue-600 text-white shadow-sm transition">
+                        Versamento (Cassa → Banca)
+                    </button>
+                    <button type="button" id="adm-dir-to-cash" onclick="setAdminBankDir('to_cash')" class="py-2.5 px-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200 transition">
+                        Prelievo (Banca → Cassa)
+                    </button>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Imputazione Contabile *</label>
+                        <select id="adm-bank-company" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-slate-900 outline-none">
+                            <option value="group">Unico Totale Gruppo (Proporzionale)</option>
+                            <option value="1" class="comp-name-1">Azienda 1</option>
+                            <option value="2" class="comp-name-2">Azienda 2</option>
+                            <option value="3" class="comp-name-3">Azienda 3</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Data Operazione *</label>
+                        <input type="date" id="adm-bank-date" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900 outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label id="adm-bank-amount-label" class="block text-xs font-semibold text-slate-600 mb-1">Importo Versato in Banca (€) *</label>
+                    <div class="relative">
+                        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-base">€</span>
+                        <input type="number" step="0.01" min="0.01" id="adm-bank-amount" required placeholder="0.00" class="w-full pl-8 pr-3 py-2.5 text-xl font-extrabold text-slate-900 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Nota / Distinta (facoltativa)</label>
+                    <input type="text" id="adm-bank-desc" placeholder="Es. Versamento unico incassi weekend..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900 outline-none">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeAdminBankTransferModal()" class="px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-100 rounded-xl">Annulla</button>
+                    <button type="submit" id="adm-bank-submit-btn" class="px-5 py-2 text-sm font-bold bg-blue-600 hover:bg-blue-700 text-white rounded-xl">Registra Operazione</button>
+                </div>
+            </form>
         </div>
     </div>
 
@@ -960,7 +1067,8 @@
                         <select id="edit-tx-type" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold">
                             <option value="income">Incasso (+)</option>
                             <option value="expense">Spesa (-)</option>
-                            <option value="deposit">Versamento in Banca</option>
+                            <option value="deposit">Versamento Cassa → Banca</option>
+                            <option value="withdrawal">Prelievo Banca → Cassa</option>
                         </select>
                     </div>
                 </div>
@@ -1012,6 +1120,19 @@
                         </select>
                     </div>
                 </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Stato Pagamento</label>
+                        <select id="edit-tx-status" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold">
+                            <option value="paid">Pagato / Incassato</option>
+                            <option value="unpaid">Da Pagare (Sospeso)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Data Scadenza</label>
+                        <input type="date" id="edit-tx-due-date" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm">
+                    </div>
+                </div>
                 <div class="flex justify-end gap-2 pt-3">
                     <button type="button" onclick="closeEditModal()" class="px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-100 rounded-xl">Annulla</button>
                     <button type="submit" class="px-5 py-2 text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl">Salva Modifiche</button>
@@ -1054,6 +1175,8 @@
         let currentView = 'company-1';
         let currentTerminalCompany = '1';
         let currentTxType = 'income';
+        let currentBankTransferDir = 'to_bank';
+        let adminBankDir = 'to_bank';
         let lockedCompanyMode = null;
         let isAdminUnlocked = false;
         let pendingAdminTarget = null;
@@ -1077,7 +1200,8 @@
                 expense: ['Acquisto Merci / Fornitori', 'Utenze (Luce, Gas, Telefono)', 'Affitto & Locazioni', 'Stipendi & Contributi', 'Imposte, F24 & Commercialista', 'Manutenzioni & Carburante', 'Spese Bancarie']
             },
             suppliers: [],
-            transactions: []
+            transactions: [],
+            shiftChecks: []
         };
 
         // ==================== INIZIALIZZAZIONE CLOUD / STORAGE ====================
@@ -1163,6 +1287,7 @@
                     if (parsed.categories) state.categories = parsed.categories;
                     if (parsed.suppliers) state.suppliers = parsed.suppliers;
                     if (parsed.transactions) state.transactions = parsed.transactions;
+                    if (parsed.shiftChecks) state.shiftChecks = parsed.shiftChecks;
                 }
             } catch (e) {
                 console.error("Errore caricamento dati locali:", e);
@@ -1177,7 +1302,8 @@
                     initialBalances: state.initialBalances,
                     categories: state.categories,
                     suppliers: state.suppliers,
-                    transactions: state.transactions
+                    transactions: state.transactions,
+                    shiftChecks: state.shiftChecks
                 }));
             } catch (e) {
                 console.error("Errore salvataggio dati locali:", e);
@@ -1225,6 +1351,16 @@
                 });
                 renderCurrentView();
             }, (err) => console.error("Errore listener movimenti:", err));
+
+            const shiftColRef = collection(db, 'artifacts', appId, 'public', 'data', 'shift_checks');
+            onSnapshot(shiftColRef, (snapshot) => {
+                const list = [];
+                snapshot.forEach(docSnap => {
+                    list.push({ id: docSnap.id, ...docSnap.data() });
+                });
+                state.shiftChecks = list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                if (currentView === 'dashboard') renderDashboard();
+            }, (err) => console.error("Errore listener cambio turno:", err));
         }
 
         function updateSyncBadge(status, text) {
@@ -1346,50 +1482,88 @@
 
         // ==================== LOGICA TERMINALE SINGOLA AZIENDA ====================
         window.setTxType = (type) => {
-            currentTxType = type;
+            currentTxType = (type === 'expense' || type === 'shift') ? type : 'income';
             const btnIn = document.getElementById('btn-type-income');
             const btnOut = document.getElementById('btn-type-expense');
-            const btnDep = document.getElementById('btn-type-deposit');
+            const btnShift = document.getElementById('btn-type-shift');
             const submitBtn = document.getElementById('btn-submit-tx');
             const submitLabel = document.getElementById('btn-submit-tx-label');
             const incomeDualSection = document.getElementById('income-dual-section');
             const expenseMultiSection = document.getElementById('expense-multi-section');
             const depositBankSection = document.getElementById('deposit-bank-section');
+            const shiftCheckSection = document.getElementById('shift-check-section');
+            const vatAdminEl = document.getElementById('vat-preview-admin-only');
 
             const inactiveClass = 'py-2.5 px-2 rounded-lg font-bold text-xs sm:text-sm flex items-center justify-center gap-1 transition text-slate-600 hover:text-slate-900';
             btnIn.className = inactiveClass;
             btnOut.className = inactiveClass;
-            if (btnDep) btnDep.className = inactiveClass;
+            if (btnShift) btnShift.className = inactiveClass;
 
             incomeDualSection.classList.add('hidden');
             expenseMultiSection.classList.add('hidden');
             if (depositBankSection) depositBankSection.classList.add('hidden');
+            if (shiftCheckSection) shiftCheckSection.classList.add('hidden');
 
-            if (type === 'income') {
+            if (currentTxType === 'income') {
                 btnIn.className = 'py-2.5 px-2 rounded-lg font-bold text-xs sm:text-sm flex items-center justify-center gap-1 transition bg-emerald-600 text-white shadow-sm';
                 submitBtn.className = 'w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm sm:text-base shadow-sm flex items-center justify-center gap-2 transition btn-tactile';
                 submitLabel.textContent = 'Registra Incassi (Contanti / POS)';
                 incomeDualSection.classList.remove('hidden');
-            } else if (type === 'expense') {
+                if (vatAdminEl && isAdminUnlocked) { vatAdminEl.classList.remove('hidden'); vatAdminEl.classList.add('flex'); }
+            } else if (currentTxType === 'expense') {
                 btnOut.className = 'py-2.5 px-2 rounded-lg font-bold text-xs sm:text-sm flex items-center justify-center gap-1 transition bg-rose-600 text-white shadow-sm';
                 submitBtn.className = 'w-full py-3.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm sm:text-base shadow-sm flex items-center justify-center gap-2 transition btn-tactile';
                 submitLabel.textContent = 'Registra Tutte le Spese';
                 expenseMultiSection.classList.remove('hidden');
+                if (vatAdminEl && isAdminUnlocked) { vatAdminEl.classList.remove('hidden'); vatAdminEl.classList.add('flex'); }
                 const container = document.getElementById('expense-rows-container');
                 if (container && container.children.length === 0) {
                     addExpenseRow();
                 }
-            } else if (type === 'deposit') {
-                if (btnDep) btnDep.className = 'py-2.5 px-2 rounded-lg font-bold text-xs sm:text-sm flex items-center justify-center gap-1 transition bg-blue-600 text-white shadow-sm';
-                submitBtn.className = 'w-full py-3.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm sm:text-base shadow-sm flex items-center justify-center gap-2 transition btn-tactile';
-                submitLabel.textContent = 'Registra Versamento in Banca';
-                if (depositBankSection) depositBankSection.classList.remove('hidden');
+            } else {
+                if (btnShift) btnShift.className = 'py-2.5 px-2 rounded-lg font-bold text-xs sm:text-sm flex items-center justify-center gap-1 transition bg-amber-500 text-white shadow-sm';
+                submitBtn.className = 'w-full py-3.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm sm:text-base shadow-sm flex items-center justify-center gap-2 transition btn-tactile';
+                submitLabel.textContent = 'Salva Check Cambio Turno (No Contabilità)';
+                if (shiftCheckSection) shiftCheckSection.classList.remove('hidden');
+                if (vatAdminEl) { vatAdminEl.classList.add('hidden'); vatAdminEl.classList.remove('flex'); }
             }
             calculateVatPreview();
+            lucide.createIcons();
+        };
+
+        window.calculateVatPreview = () => {
+            let totalGross = 0;
+            let totalNet = 0;
+
+            if (currentTxType === 'income') {
+                const cash = parseFloat(document.getElementById('tx-cash-amount')?.value) || 0;
+                const pos = parseFloat(document.getElementById('tx-pos-amount')?.value) || 0;
+                const rate = parseFloat(document.getElementById('tx-income-vat')?.value) || 0;
+                totalGross = cash + pos;
+                totalNet = totalGross / (1 + rate / 100);
+            } else {
+                document.querySelectorAll('#expense-rows-container .expense-row').forEach(row => {
+                    const amt = parseFloat(row.querySelector('.exp-amount')?.value) || 0;
+                    const rate = parseFloat(row.querySelector('.exp-vat')?.value) || 0;
+                    if (amt > 0) {
+                        totalGross += amt;
+                        totalNet += amt / (1 + rate / 100);
+                    }
+                });
+            }
+
+            const totalVat = Math.max(0, totalGross - totalNet);
+            const totEl = document.getElementById('vat-preview-total');
+            const netEl = document.getElementById('vat-preview-net');
+            const taxEl = document.getElementById('vat-preview-tax');
+            if (totEl) totEl.textContent = formatCurrency(totalGross);
+            if (netEl) netEl.textContent = formatCurrency(totalNet);
+            if (taxEl) taxEl.textContent = formatCurrency(totalVat);
         };
 
         window.addExpenseRow = (prefill = null) => {
             const container = document.getElementById('expense-rows-container');
+            if (!container) return;
             const rowIndex = container.children.length + 1;
             const catOptions = (state.categories.expense || [])
                 .map(c => `<option value="${c}" ${prefill && prefill.category === c ? 'selected' : ''}>${c}</option>`)
@@ -1456,226 +1630,170 @@
                         </select>
                     </div>
                 </div>
+                <div class="grid grid-cols-12 gap-2 items-center pt-1">
+                    <div class="col-span-6">
+                        <select onchange="toggleExpenseRowDueDate(this)" class="exp-status w-full px-2.5 py-1.5 text-xs font-bold text-slate-700 bg-white border border-slate-300 rounded-xl outline-none">
+                            <option value="paid" selected>Pagata subito</option>
+                            <option value="unpaid">Da Pagare (Sospesa)</option>
+                        </select>
+                    </div>
+                    <div class="col-span-6 exp-due-wrap hidden">
+                        <input type="date" title="Data Scadenza" class="exp-due-date w-full px-2.5 py-1.5 text-xs text-slate-800 bg-white border border-amber-300 rounded-xl outline-none">
+                    </div>
+                </div>
             `;
             container.appendChild(rowDiv);
             updateExpenseRowNumbers();
             lucide.createIcons();
         };
 
+        window.toggleExpenseRowDueDate = (sel) => {
+            const row = sel.closest('.expense-row');
+            const wrap = row?.querySelector('.exp-due-wrap');
+            if (!wrap) return;
+            if (sel.value === 'unpaid') wrap.classList.remove('hidden');
+            else wrap.classList.add('hidden');
+        };
+
         window.removeExpenseRow = (btn) => {
             const container = document.getElementById('expense-rows-container');
-            const row = btn.closest('.expense-row');
-            if (row) row.remove();
-            if (container.children.length === 0) {
-                addExpenseRow();
-            } else {
-                updateExpenseRowNumbers();
+            if (!container || container.children.length <= 1) {
+                showToast('Deve restare almeno una riga spesa.', 'info');
+                return;
             }
+            btn.closest('.expense-row')?.remove();
+            updateExpenseRowNumbers();
             calculateVatPreview();
         };
 
         function updateExpenseRowNumbers() {
             const rows = document.querySelectorAll('#expense-rows-container .expense-row');
-            rows.forEach((row, idx) => {
+            rows.forEach((row, i) => {
                 const lbl = row.querySelector('.row-number-label');
-                if (lbl) lbl.textContent = `Spesa #${idx + 1}`;
+                if (lbl) lbl.textContent = `Spesa #${i + 1}`;
                 const remBtn = row.querySelector('.btn-remove-row');
                 if (remBtn) remBtn.classList.toggle('hidden', rows.length === 1);
             });
         }
 
-        function populateCategorySelects() {
-            const incSelect = document.getElementById('tx-income-category');
-            if (incSelect) {
-                const curInc = incSelect.value;
-                const incList = state.categories.income || [];
-                incSelect.innerHTML = incList.map(c => `<option value="${c}">${c}</option>`).join('');
-                if (incList.includes(curInc)) incSelect.value = curInc;
-            }
-
-            document.querySelectorAll('.exp-category').forEach(sel => {
-                const curVal = sel.value;
-                const expList = state.categories.expense || [];
-                sel.innerHTML = expList.map(c => `<option value="${c}">${c}</option>`).join('');
-                if (expList.includes(curVal)) sel.value = curVal;
-            });
-
-            const dashCatFilter = document.getElementById('filter-category');
-            if (dashCatFilter) {
-                const dashVal = dashCatFilter.value;
-                const allCats = [...new Set([...state.categories.income, ...state.categories.expense])];
-                dashCatFilter.innerHTML = `<option value="all">Tutte le Categorie</option>` +
-                    allCats.map(c => `<option value="${c}">${c}</option>`).join('');
-                dashCatFilter.value = dashVal || 'all';
-            }
-        }
-
-        const normalizeSupplierKey = (n) => n.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-        function resolveKnownSupplier(rawName) {
-            const clean = (rawName || '').trim().replace(/\s+/g, ' ');
-            if (!clean) return '';
-            const key = normalizeSupplierKey(clean);
-            const existing = (state.suppliers || []).find(s => normalizeSupplierKey(s) === key);
-            return existing || clean;
-        }
-
-        function refreshSuppliersDatalist() {
-            const dl = document.getElementById('suppliers-datalist');
-            if (!dl) return;
-            const sorted = [...(state.suppliers || [])].sort((a, b) => a.localeCompare(b, 'it'));
-            dl.innerHTML = sorted.map(s => `<option value="${s.replace(/"/g, '&quot;')}">`).join('');
-        }
-
-        async function autoSaveNewSuppliers(supplierNames) {
-            let added = false;
-            const currentList = state.suppliers || [];
-            supplierNames.forEach(name => {
-                if (!name) return;
-                const key = normalizeSupplierKey(name);
-                if (key && !currentList.some(s => normalizeSupplierKey(s) === key)) {
-                    currentList.push(name);
-                    added = true;
-                }
-            });
-            if (!added) return;
-            state.suppliers = currentList.sort((a, b) => a.localeCompare(b, 'it'));
-            refreshSuppliersDatalist();
-            if (isLocalFallback || !db || !currentUser) {
-                saveLocalFallbackState();
-                return;
-            }
-            try {
-                const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'global');
-                await setDoc(settingsRef, { suppliers: state.suppliers }, { merge: true });
-            } catch (err) {
-                console.error("Errore salvataggio fornitori:", err);
-            }
-        }
-
-        window.calculateVatPreview = () => {
-            let totalGross = 0;
-            let totalNet = 0;
-            let totalVat = 0;
-
-            if (currentTxType === 'income') {
-                const cash = parseFloat(document.getElementById('tx-cash-amount')?.value) || 0;
-                const pos = parseFloat(document.getElementById('tx-pos-amount')?.value) || 0;
-                const rate = parseFloat(document.getElementById('tx-income-vat')?.value) || 0;
-                totalGross = Math.max(0, cash) + Math.max(0, pos);
-                totalNet = totalGross / (1 + rate / 100);
-                totalVat = totalGross - totalNet;
-            } else if (currentTxType === 'deposit') {
-                const dep = parseFloat(document.getElementById('tx-deposit-amount')?.value) || 0;
-                totalGross = Math.max(0, dep);
-                totalNet = totalGross;
-                totalVat = 0;
-            } else {
-                document.querySelectorAll('#expense-rows-container .expense-row').forEach(row => {
-                    const amt = parseFloat(row.querySelector('.exp-amount')?.value) || 0;
-                    const rate = parseFloat(row.querySelector('.exp-vat')?.value) || 0;
-                    if (amt > 0) {
-                        const net = amt / (1 + rate / 100);
-                        totalGross += amt;
-                        totalNet += net;
-                        totalVat += (amt - net);
-                    }
-                });
-            }
-
-            const totEl = document.getElementById('vat-preview-total');
-            const netEl = document.getElementById('vat-preview-net');
-            const taxEl = document.getElementById('vat-preview-tax');
-            if (totEl) totEl.textContent = formatCurrency(totalGross);
-            if (netEl) netEl.textContent = formatCurrency(totalNet);
-            if (taxEl) taxEl.textContent = formatCurrency(totalVat);
-        };
-
         window.handleSaveTransaction = async (e) => {
             e.preventDefault();
-            const txDate = document.getElementById('tx-date').value;
+            const txDate = document.getElementById('tx-date')?.value;
             if (!txDate) {
                 showToast('Seleziona una data valida.', 'error');
+                return;
+            }
+
+            if (currentTxType === 'shift') {
+                const employee = (document.getElementById('shift-employee')?.value || '').trim();
+                const slot = document.getElementById('shift-slot')?.value || 'Mattina';
+                const cash = parseFloat(document.getElementById('shift-cash')?.value) || 0;
+                const pos = parseFloat(document.getElementById('shift-pos')?.value) || 0;
+                const chkDrawer = !!document.getElementById('shift-chk-drawer')?.checked;
+                const chkPos = !!document.getElementById('shift-chk-pos')?.checked;
+                const chkHandover = !!document.getElementById('shift-chk-handover')?.checked;
+                const note = (document.getElementById('shift-note')?.value || '').trim();
+
+                if (!employee) {
+                    showToast('Inserisci il nome dell\'operatore uscente.', 'error');
+                    return;
+                }
+                if (!chkDrawer || !chkPos || !chkHandover) {
+                    showToast('Completa tutte e 3 le spunte del check di cambio turno.', 'error');
+                    return;
+                }
+
+                const checksCount = (chkDrawer ? 1 : 0) + (chkPos ? 1 : 0) + (chkHandover ? 1 : 0);
+                const flagged = /ammanc|error|manc|differ|sbagli|anomali/i.test(note);
+                const timeStr = new Date().toTimeString().slice(0, 5);
+                const checkRecord = {
+                    companyId: currentTerminalCompany,
+                    date: txDate,
+                    time: timeStr,
+                    employee,
+                    slot,
+                    cash,
+                    pos,
+                    checksCount,
+                    note: note || 'Check completato',
+                    flagged,
+                    createdAt: Date.now()
+                };
+
+                document.getElementById('shift-employee').value = '';
+                document.getElementById('shift-cash').value = '';
+                document.getElementById('shift-pos').value = '';
+                document.getElementById('shift-note').value = '';
+                document.getElementById('shift-chk-drawer').checked = false;
+                document.getElementById('shift-chk-pos').checked = false;
+                document.getElementById('shift-chk-handover').checked = false;
+
+                if (isLocalFallback || !db || !currentUser) {
+                    state.shiftChecks.unshift({ id: 'shift-' + Date.now(), ...checkRecord });
+                    saveLocalFallbackState();
+                    showToast('Cambio turno salvato nel registro controllo (non in contabilità).', 'success');
+                    return;
+                }
+
+                try {
+                    const shiftColRef = collection(db, 'artifacts', appId, 'public', 'data', 'shift_checks');
+                    await addDoc(shiftColRef, checkRecord);
+                    showToast('Cambio turno sincronizzato (non in contabilità).', 'success');
+                } catch (err) {
+                    console.error(err);
+                    showToast('Errore salvataggio cambio turno.', 'error');
+                }
                 return;
             }
 
             const itemsToSave = [];
 
             if (currentTxType === 'income') {
-                const cashAmt = parseFloat(document.getElementById('tx-cash-amount').value) || 0;
-                const posAmt = parseFloat(document.getElementById('tx-pos-amount').value) || 0;
-                const rate = parseFloat(document.getElementById('tx-income-vat').value) || 0;
-                const cat = document.getElementById('tx-income-category').value;
-                const baseDesc = document.getElementById('tx-income-desc').value.trim();
+                const cashAmt = parseFloat(document.getElementById('tx-cash-amount')?.value) || 0;
+                const posAmt = parseFloat(document.getElementById('tx-pos-amount')?.value) || 0;
+                const vatRate = parseFloat(document.getElementById('tx-income-vat')?.value) || 0;
+                const category = document.getElementById('tx-income-category')?.value || 'Corrispettivi / Vendite';
+                const desc = (document.getElementById('tx-income-desc')?.value || '').trim();
 
                 if (cashAmt <= 0 && posAmt <= 0) {
-                    showToast('Inserisci almeno un importo (Contanti o POS).', 'error');
+                    showToast('Inserisci l\'importo di incasso Contanti o POS.', 'error');
                     return;
                 }
 
-                if (cashAmt > 0) {
-                    const net = parseFloat((cashAmt / (1 + rate / 100)).toFixed(2));
+                const addIncomeItem = (amount, method, label) => {
+                    if (amount <= 0) return;
+                    const net = parseFloat((amount / (1 + vatRate / 100)).toFixed(2));
                     itemsToSave.push({
                         companyId: currentTerminalCompany,
                         type: 'income',
-                        totalAmount: cashAmt,
-                        vatRate: rate,
+                        totalAmount: amount,
+                        vatRate,
                         netAmount: net,
-                        vatAmount: parseFloat((cashAmt - net).toFixed(2)),
-                        category: cat,
-                        paymentMethod: 'Contanti',
-                        description: baseDesc ? `${baseDesc} (Contanti)` : `${cat} - Contanti`,
+                        vatAmount: parseFloat((amount - net).toFixed(2)),
+                        category,
+                        paymentMethod: method,
+                        paymentStatus: 'paid',
+                        description: desc || label,
                         date: txDate,
-                        updatedAt: Date.now()
+                        updatedAt: Date.now() + itemsToSave.length
                     });
-                }
+                };
 
-                if (posAmt > 0) {
-                    const net = parseFloat((posAmt / (1 + rate / 100)).toFixed(2));
-                    itemsToSave.push({
-                        companyId: currentTerminalCompany,
-                        type: 'income',
-                        totalAmount: posAmt,
-                        vatRate: rate,
-                        netAmount: net,
-                        vatAmount: parseFloat((posAmt - net).toFixed(2)),
-                        category: cat,
-                        paymentMethod: 'POS / Carta',
-                        description: baseDesc ? `${baseDesc} (POS)` : `${cat} - POS`,
-                        date: txDate,
-                        updatedAt: Date.now() + 1
-                    });
-                }
-            } else if (currentTxType === 'deposit') {
-                const depAmt = parseFloat(document.getElementById('tx-deposit-amount')?.value) || 0;
-                const depDesc = (document.getElementById('tx-deposit-desc')?.value || '').trim();
-                if (depAmt <= 0) {
-                    showToast('Inserisci l\'importo contanti versato in banca.', 'error');
-                    return;
-                }
-                itemsToSave.push({
-                    companyId: currentTerminalCompany,
-                    type: 'deposit',
-                    totalAmount: depAmt,
-                    vatRate: 0,
-                    netAmount: depAmt,
-                    vatAmount: 0,
-                    category: 'Versamento in Banca',
-                    paymentMethod: 'Contanti',
-                    description: depDesc || 'Versamento contanti in banca',
-                    date: txDate,
-                    updatedAt: Date.now()
-                });
+                addIncomeItem(cashAmt, 'Contanti', 'Corrispettivi / Incasso Contanti');
+                addIncomeItem(posAmt, 'POS / Carta', 'Incasso Elettronico / POS');
             } else {
                 const rows = document.querySelectorAll('#expense-rows-container .expense-row');
                 const newSuppliersFound = [];
                 rows.forEach((row, idx) => {
-                    const amt = parseFloat(row.querySelector('.exp-amount').value) || 0;
+                    const amt = parseFloat(row.querySelector('.exp-amount')?.value) || 0;
                     if (amt > 0) {
-                        const rate = parseFloat(row.querySelector('.exp-vat').value) || 0;
+                        const rate = parseFloat(row.querySelector('.exp-vat')?.value) || 0;
                         const net = parseFloat((amt / (1 + rate / 100)).toFixed(2));
-                        const cat = row.querySelector('.exp-category').value;
-                        const desc = row.querySelector('.exp-desc').value.trim();
-                        const pay = row.querySelector('.exp-payment').value;
+                        const cat = row.querySelector('.exp-category')?.value || 'Acquisto Merci / Fornitori';
+                        const desc = (row.querySelector('.exp-desc')?.value || '').trim();
+                        const pay = row.querySelector('.exp-payment')?.value || 'Contanti';
+                        const paymentStatus = row.querySelector('.exp-status')?.value || 'paid';
+                        const dueDate = paymentStatus === 'unpaid' ? (row.querySelector('.exp-due-date')?.value || '') : '';
                         const supplier = resolveKnownSupplier(row.querySelector('.exp-supplier')?.value || '');
                         const invoiceNumber = (row.querySelector('.exp-inv-num')?.value || '').trim();
                         const invoiceDate = row.querySelector('.exp-inv-date')?.value || '';
@@ -1694,12 +1812,14 @@
                             vatAmount: parseFloat((amt - net).toFixed(2)),
                             category: cat,
                             paymentMethod: pay,
-                            supplier: supplier,
-                            invoiceNumber: invoiceNumber,
-                            invoiceDate: invoiceDate,
+                            paymentStatus,
+                            dueDate,
+                            supplier,
+                            invoiceNumber,
+                            invoiceDate,
                             description: desc || fallbackLabel,
                             date: txDate,
-                            updatedAt: Date.now()
+                            updatedAt: Date.now() + idx
                         });
                     }
                 });
@@ -1713,25 +1833,25 @@
                 }
             }
 
+            resetFormAfterSubmit();
+
             if (isLocalFallback || !db || !currentUser) {
                 itemsToSave.forEach((item, i) => {
                     state.transactions.unshift({ id: 'local-' + Date.now() + '-' + i, ...item });
                 });
                 saveLocalFallbackState();
-                resetFormAfterSubmit();
-                renderTerminalView(currentTerminalCompany);
-                showToast(itemsToSave.length > 1 ? `Registrate ${itemsToSave.length} operazioni!` : 'Movimento registrato!', 'success');
+                renderCurrentView();
+                showToast('Movimento registrato in locale!', 'success');
                 return;
             }
 
             try {
                 const txColRef = collection(db, 'artifacts', appId, 'public', 'data', 'transactions');
                 await Promise.all(itemsToSave.map(item => addDoc(txColRef, item)));
-                resetFormAfterSubmit();
-                showToast(itemsToSave.length > 1 ? `${itemsToSave.length} movimenti sincronizzati sul Cloud!` : 'Movimento sincronizzato sul Cloud!', 'success');
+                showToast('Movimento sincronizzato sul Cloud!', 'success');
             } catch (err) {
-                console.error("Errore salvataggio:", err);
-                showToast('Errore di rete durante il salvataggio.', 'error');
+                console.error(err);
+                showToast('Errore durante il salvataggio.', 'error');
             }
         };
 
@@ -1816,22 +1936,28 @@
             listEl.innerHTML = companyTxs.slice(0, 40).map(tx => {
                 const isInc = tx.type === 'income';
                 const isDep = tx.type === 'deposit';
+                const isWith = tx.type === 'withdrawal';
+                const isTransfer = isDep || isWith;
+                const isUnpaid = tx.paymentStatus === 'unpaid';
                 const supplierMeta = [
                     tx.supplier ? `<strong>${tx.supplier}</strong>` : '',
                     tx.invoiceNumber ? `Fatt. ${tx.invoiceNumber}` : '',
                     tx.invoiceDate ? `del ${formatDateIT(tx.invoiceDate)}` : ''
                 ].filter(Boolean).join(' • ');
-                const amountColor = isDep ? 'text-blue-600' : (isInc ? 'text-emerald-600' : 'text-rose-600');
-                const amountPrefix = isDep ? '⇄ ' : (isInc ? '+ ' : '- ');
+                const amountColor = isTransfer ? 'text-blue-600' : (isInc ? 'text-emerald-600' : 'text-rose-600');
+                const amountPrefix = isTransfer ? '⇄ ' : (isInc ? '+ ' : '- ');
                 const subDetail = isDep
                     ? 'Versamento Contanti → Banca (detratto dalla cassa)'
-                    : `${tx.paymentMethod} • IVA ${tx.vatRate}% (Imp. ${formatCurrency(tx.netAmount)})`;
+                    : isWith
+                        ? 'Prelievo Banca → Cassa (aggiunto ai contanti)'
+                        : `${tx.paymentMethod} • IVA ${tx.vatRate}% (Imp. ${formatCurrency(tx.netAmount)})${isUnpaid ? ` • DA PAGARE${tx.dueDate ? ' entro ' + formatDateIT(tx.dueDate) : ''}` : ''}`;
                 return `
-                    <div class="p-4 flex items-center justify-between gap-3 hover:bg-slate-50 transition">
+                    <div class="p-4 flex items-center justify-between gap-3 hover:bg-slate-50 transition ${isUnpaid ? 'bg-amber-50/40' : ''}">
                         <div class="min-w-0 flex-1">
-                            <div class="flex items-center gap-2">
+                            <div class="flex flex-wrap items-center gap-1.5">
                                 <span class="text-xs font-semibold text-slate-400">${formatDateIT(tx.date)}</span>
-                                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md ${isDep ? 'bg-blue-50 text-blue-700' : 'bg-slate-100 text-slate-600'} truncate">${tx.category}</span>
+                                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md ${isTransfer ? 'bg-blue-50 text-blue-700' : 'bg-slate-100 text-slate-600'} truncate">${tx.category}</span>
+                                ${isUnpaid ? `<span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 border border-amber-300">Da Pagare</span>` : ''}
                             </div>
                             ${supplierMeta ? `<p class="text-xs text-indigo-700 mt-1 truncate">${supplierMeta}</p>` : ''}
                             <p class="font-bold text-slate-900 text-sm truncate mt-0.5">${tx.description}</p>
@@ -1842,6 +1968,7 @@
                                 ${amountPrefix}${formatCurrency(tx.totalAmount)}
                             </span>
                             <div class="flex items-center gap-1">
+                                ${isUnpaid ? `<button onclick="markTransactionAsPaid('${tx.id}')" class="px-2 py-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-lg" title="Segna come Pagato">Salda</button>` : ''}
                                 <button onclick="editTransaction('${tx.id}')" class="p-1.5 text-slate-400 hover:text-indigo-600 bg-slate-100 rounded-lg" title="Modifica">
                                     <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
                                 </button>
@@ -1857,10 +1984,40 @@
         }
 
         // ==================== DASHBOARD GENERALE CONSOLIDATA ====================
+        window.handlePeriodFilterChange = () => {
+            const period = document.getElementById('filter-period')?.value || 'current-month';
+            const rangeBox = document.getElementById('custom-date-range-box');
+            if (rangeBox) {
+                if (period === 'custom') {
+                    rangeBox.classList.remove('hidden');
+                    rangeBox.classList.add('flex');
+                    const fromEl = document.getElementById('filter-date-from');
+                    const toEl = document.getElementById('filter-date-to');
+                    const today = new Date().toISOString().split('T')[0];
+                    if (fromEl && !fromEl.value) fromEl.value = today.slice(0, 8) + '01';
+                    if (toEl && !toEl.value) toEl.value = today;
+                } else {
+                    rangeBox.classList.add('hidden');
+                    rangeBox.classList.remove('flex');
+                }
+            }
+            renderDashboard();
+        };
+
+        window.filterOnlyUnpaid = () => {
+            const statusEl = document.getElementById('filter-status');
+            if (statusEl) statusEl.value = 'unpaid';
+            renderDashboard();
+        };
+
         function getFilteredTransactionsForDashboard() {
             const period = document.getElementById('filter-period')?.value || 'current-month';
+            const dateFrom = document.getElementById('filter-date-from')?.value || '';
+            const dateTo = document.getElementById('filter-date-to')?.value || '';
             const compFilter = document.getElementById('filter-company')?.value || 'all';
             const typeFilter = document.getElementById('filter-type')?.value || 'all';
+            const payFilter = document.getElementById('filter-payment')?.value || 'all';
+            const statusFilter = document.getElementById('filter-status')?.value || 'all';
             const catFilter = document.getElementById('filter-category')?.value || 'all';
             const search = (document.getElementById('filter-search')?.value || '').trim().toLowerCase();
 
@@ -1879,6 +2036,11 @@
 
             txs = txs.filter(t => {
                 if (!t.date) return false;
+                if (period === 'custom') {
+                    if (dateFrom && t.date < dateFrom) return false;
+                    if (dateTo && t.date > dateTo) return false;
+                    return true;
+                }
                 const d = new Date(t.date + 'T00:00:00');
                 if (period === 'current-week') return d >= weekStart && d <= weekEnd;
                 if (period === 'current-month') return d.getFullYear() === curYear && d.getMonth() === curMonth;
@@ -1898,7 +2060,14 @@
             const periodOnlyTxs = [...txs];
 
             if (compFilter !== 'all') txs = txs.filter(t => t.companyId === compFilter);
-            if (typeFilter !== 'all') txs = txs.filter(t => t.type === typeFilter);
+            if (typeFilter === 'deposit') {
+                txs = txs.filter(t => t.type === 'deposit' || t.type === 'withdrawal');
+            } else if (typeFilter !== 'all') {
+                txs = txs.filter(t => t.type === typeFilter);
+            }
+            if (payFilter !== 'all') txs = txs.filter(t => t.paymentMethod === payFilter);
+            if (statusFilter === 'unpaid') txs = txs.filter(t => t.paymentStatus === 'unpaid');
+            if (statusFilter === 'paid') txs = txs.filter(t => t.paymentStatus !== 'unpaid');
             if (catFilter !== 'all') txs = txs.filter(t => t.category === catFilter);
             if (search) {
                 txs = txs.filter(t =>
@@ -1929,16 +2098,33 @@
             const initCashAll = ['1', '2', '3'].reduce((s, id) => s + (parseFloat(state.initialBalances?.[id]?.cash) || 0), 0);
             const initBankAll = ['1', '2', '3'].reduce((s, id) => s + (parseFloat(state.initialBalances?.[id]?.bank) || 0), 0);
             const totalInitialAll = initCashAll + initBankAll;
-            const totalLiquidity = totalInitialAll + netProfit;
 
-            const cashInAll = periodOnly.filter(t => t.type === 'income' && t.paymentMethod === 'Contanti').reduce((s, t) => s + (t.totalAmount || 0), 0);
-            const posInAll = periodOnly.filter(t => t.type === 'income' && t.paymentMethod !== 'Contanti').reduce((s, t) => s + (t.totalAmount || 0), 0);
-            const cashOutAll = periodOnly.filter(t => t.type === 'expense' && t.paymentMethod === 'Contanti').reduce((s, t) => s + (t.totalAmount || 0), 0);
-            const bankOutAll = periodOnly.filter(t => t.type === 'expense' && t.paymentMethod !== 'Contanti').reduce((s, t) => s + (t.totalAmount || 0), 0);
-            const depositAll = periodOnly.filter(t => t.type === 'deposit').reduce((s, t) => s + (t.totalAmount || 0), 0);
+            // Solo movimenti effettivamente pagati/incassati muovono Cassa Contanti e Banca
+            const paidPeriod = periodOnly.filter(t => t.paymentStatus !== 'unpaid');
+            const unpaidPeriod = periodOnly.filter(t => t.type === 'expense' && t.paymentStatus === 'unpaid');
 
-            const cashBalanceAll = initCashAll + cashInAll - cashOutAll - depositAll;
-            const bankBalanceAll = initBankAll + posInAll + depositAll - bankOutAll;
+            const cashInAll = paidPeriod.filter(t => t.type === 'income' && t.paymentMethod === 'Contanti').reduce((s, t) => s + (t.totalAmount || 0), 0);
+            const posInAll = paidPeriod.filter(t => t.type === 'income' && t.paymentMethod !== 'Contanti').reduce((s, t) => s + (t.totalAmount || 0), 0);
+            const cashOutAll = paidPeriod.filter(t => t.type === 'expense' && t.paymentMethod === 'Contanti').reduce((s, t) => s + (t.totalAmount || 0), 0);
+            const bankOutAll = paidPeriod.filter(t => t.type === 'expense' && t.paymentMethod !== 'Contanti').reduce((s, t) => s + (t.totalAmount || 0), 0);
+            const depositAll = paidPeriod.filter(t => t.type === 'deposit').reduce((s, t) => s + (t.totalAmount || 0), 0);
+            const withdrawalAll = paidPeriod.filter(t => t.type === 'withdrawal').reduce((s, t) => s + (t.totalAmount || 0), 0);
+
+            const cashBalanceAll = initCashAll + cashInAll - cashOutAll - depositAll + withdrawalAll;
+            const bankBalanceAll = initBankAll + posInAll + depositAll - withdrawalAll - bankOutAll;
+            const totalLiquidity = cashBalanceAll + bankBalanceAll;
+
+            const unpaidBanner = document.getElementById('unpaid-invoices-banner');
+            const unpaidSummary = document.getElementById('unpaid-invoices-summary');
+            if (unpaidBanner && unpaidSummary) {
+                if (unpaidPeriod.length > 0) {
+                    const unpaidTotal = unpaidPeriod.reduce((s, t) => s + (t.totalAmount || 0), 0);
+                    unpaidBanner.classList.remove('hidden');
+                    unpaidSummary.textContent = `${unpaidPeriod.length} fatture/spese in sospeso per un totale di ${formatCurrency(unpaidTotal)} (non ancora scalate da Cassa o Banca)`;
+                } else {
+                    unpaidBanner.classList.add('hidden');
+                }
+            }
 
             document.getElementById('kpi-total-in').textContent = formatCurrency(totIn);
             document.getElementById('kpi-net-in').textContent = `Imponibile: ${formatCurrency(netIn)}`;
@@ -1948,7 +2134,7 @@
             const cashBalEl = document.getElementById('kpi-cash-balance');
             if (cashBalEl) cashBalEl.textContent = formatCurrency(cashBalanceAll);
             const cashDetEl = document.getElementById('kpi-cash-detail');
-            if (cashDetEl) cashDetEl.textContent = `Incassi ${formatCurrency(cashInAll)} · Spese ${formatCurrency(cashOutAll)} · Versati ${formatCurrency(depositAll)}`;
+            if (cashDetEl) cashDetEl.textContent = `Incassi ${formatCurrency(cashInAll)} · Spese ${formatCurrency(cashOutAll)} · Vers. ${formatCurrency(depositAll)}${withdrawalAll > 0 ? ` · Prel. +${formatCurrency(withdrawalAll)}` : ''}`;
 
             const posIncEl = document.getElementById('kpi-pos-income');
             if (posIncEl) posIncEl.textContent = formatCurrency(posInAll);
@@ -1961,7 +2147,7 @@
             const bankBalEl = document.getElementById('kpi-bank-balance');
             if (bankBalEl) bankBalEl.textContent = formatCurrency(bankBalanceAll);
             const bankDetEl = document.getElementById('kpi-bank-detail');
-            if (bankDetEl) bankDetEl.textContent = `POS ${formatCurrency(posInAll)} + Vers. ${formatCurrency(depositAll)} - Spese ${formatCurrency(bankOutAll)}`;
+            if (bankDetEl) bankDetEl.textContent = `POS ${formatCurrency(posInAll)} + Vers. ${formatCurrency(depositAll)} - Prel. ${formatCurrency(withdrawalAll)} - Spese ${formatCurrency(bankOutAll)}`;
 
             const balEl = document.getElementById('kpi-total-balance');
             balEl.textContent = formatCurrency(totalLiquidity);
@@ -1969,7 +2155,7 @@
             const balSubEl = balEl.nextElementSibling;
             if (balSubEl) {
                 balSubEl.textContent = totalInitialAll !== 0
-                    ? `Saldi Iniziali ${formatCurrency(totalInitialAll)} + Periodo ${formatCurrency(netProfit)}`
+                    ? `Liquidità Reale (Cassa + Banca) • Margine: ${formatCurrency(netProfit)}`
                     : `Differenza Entrate - Uscite`;
             }
 
@@ -1987,13 +2173,15 @@
                     const initBank = parseFloat(state.initialBalances?.[id]?.bank) || 0;
                     const initTot = initCash + initBank;
                     const cTxs = periodOnly.filter(t => t.companyId === id);
+                    const cPaid = cTxs.filter(t => t.paymentStatus !== 'unpaid');
                     const cIn = cTxs.filter(t => t.type === 'income').reduce((s, t) => s + (t.totalAmount || 0), 0);
                     const cOut = cTxs.filter(t => t.type === 'expense').reduce((s, t) => s + (t.totalAmount || 0), 0);
-                    const cCashIn = cTxs.filter(t => t.type === 'income' && t.paymentMethod === 'Contanti').reduce((s, t) => s + (t.totalAmount || 0), 0);
-                    const cPosIn = cTxs.filter(t => t.type === 'income' && t.paymentMethod !== 'Contanti').reduce((s, t) => s + (t.totalAmount || 0), 0);
-                    const cCashOut = cTxs.filter(t => t.type === 'expense' && t.paymentMethod === 'Contanti').reduce((s, t) => s + (t.totalAmount || 0), 0);
-                    const cDeposit = cTxs.filter(t => t.type === 'deposit').reduce((s, t) => s + (t.totalAmount || 0), 0);
-                    const cCashBal = initCash + cCashIn - cCashOut - cDeposit;
+                    const cCashIn = cPaid.filter(t => t.type === 'income' && t.paymentMethod === 'Contanti').reduce((s, t) => s + (t.totalAmount || 0), 0);
+                    const cPosIn = cPaid.filter(t => t.type === 'income' && t.paymentMethod !== 'Contanti').reduce((s, t) => s + (t.totalAmount || 0), 0);
+                    const cCashOut = cPaid.filter(t => t.type === 'expense' && t.paymentMethod === 'Contanti').reduce((s, t) => s + (t.totalAmount || 0), 0);
+                    const cDeposit = cPaid.filter(t => t.type === 'deposit').reduce((s, t) => s + (t.totalAmount || 0), 0);
+                    const cWithdraw = cPaid.filter(t => t.type === 'withdrawal').reduce((s, t) => s + (t.totalAmount || 0), 0);
+                    const cCashBal = initCash + cCashIn - cCashOut - cDeposit + cWithdraw;
                     const cNet = initTot + (cIn - cOut);
                     const sharePct = totIn > 0 ? Math.round((cIn / totIn) * 100) : 0;
 
@@ -2048,6 +2236,8 @@
                     `;
                 }).join('');
             }
+            renderAnalyticsTables(periodOnly);
+            renderShiftChecksSection();
 
             const tbody = document.getElementById('consolidated-table-body');
             const emptyState = document.getElementById('dashboard-empty-state');
@@ -2069,31 +2259,36 @@
             tbody.innerHTML = txs.map(tx => {
                 const isInc = tx.type === 'income';
                 const isDep = tx.type === 'deposit';
+                const isWith = tx.type === 'withdrawal';
+                const isTransfer = isDep || isWith;
+                const isUnpaid = tx.paymentStatus === 'unpaid';
                 const compName = state.companies[tx.companyId]?.name || `Azienda ${tx.companyId}`;
                 const supplierBadge = tx.supplier
                     ? `<span class="block text-[11px] font-semibold text-indigo-700">${tx.supplier}${tx.invoiceNumber ? ` · Fatt. ${tx.invoiceNumber}` : ''}${tx.invoiceDate ? ` (${formatDateIT(tx.invoiceDate)})` : ''}</span>`
                     : '';
-                const rowAmtColor = isDep ? 'text-blue-600' : (isInc ? 'text-emerald-600' : 'text-rose-600');
-                const rowAmtPrefix = isDep ? '⇄ ' : (isInc ? '+ ' : '- ');
+                const amountClass = isTransfer ? 'text-blue-600' : (isInc ? 'text-emerald-600' : 'text-rose-600');
+                const amountPrefix = isTransfer ? '⇄ ' : (isInc ? '+ ' : '- ');
                 return `
-                    <tr class="hover:bg-slate-50 transition">
+                    <tr class="hover:bg-slate-50 transition ${isUnpaid ? 'bg-amber-50/40' : ''}">
                         <td class="py-3.5 px-4 whitespace-nowrap font-medium text-slate-600">${formatDateIT(tx.date)}</td>
                         <td class="py-3.5 px-4 whitespace-nowrap">
-                            <span class="text-xs font-bold px-2.5 py-1 rounded-lg border ${pillColors[tx.companyId]}">${compName}</span>
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-lg border ${pillColors[tx.companyId] || 'bg-slate-50 text-slate-700 border-slate-200'}">${compName}</span>
                         </td>
                         <td class="py-3.5 px-4 max-w-xs">
                             ${supplierBadge}
                             <span class="font-semibold text-slate-900 block truncate">${tx.description}</span>
+                            ${isUnpaid ? `<span class="inline-block mt-0.5 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-800">Da Pagare${tx.dueDate ? ' · ' + formatDateIT(tx.dueDate) : ''}</span>` : ''}
                         </td>
-                        <td class="py-3.5 px-4 whitespace-nowrap text-xs ${isDep ? 'font-bold text-blue-700' : 'text-slate-600'}">${tx.category}</td>
+                        <td class="py-3.5 px-4 whitespace-nowrap text-xs text-slate-600">${tx.category}</td>
                         <td class="py-3.5 px-4 whitespace-nowrap text-xs text-slate-500">${tx.paymentMethod}</td>
                         <td class="py-3.5 px-4 whitespace-nowrap text-right text-slate-600">${formatCurrency(tx.netAmount)}</td>
                         <td class="py-3.5 px-4 whitespace-nowrap text-right text-xs text-slate-500">${formatCurrency(tx.vatAmount)} <span class="text-[10px]">(${tx.vatRate}%)</span></td>
-                        <td class="py-3.5 px-4 whitespace-nowrap text-right font-extrabold ${rowAmtColor}">
-                            ${rowAmtPrefix}${formatCurrency(tx.totalAmount)}
+                        <td class="py-3.5 px-4 whitespace-nowrap text-right font-extrabold ${amountClass}">
+                            ${amountPrefix}${formatCurrency(tx.totalAmount)}
                         </td>
                         <td class="no-print py-3.5 px-4 whitespace-nowrap text-center">
                             <div class="inline-flex items-center gap-1">
+                                ${isUnpaid ? `<button onclick="markTransactionAsPaid('${tx.id}')" class="px-2 py-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-lg" title="Segna come Pagato">Salda</button>` : ''}
                                 <button onclick="editTransaction('${tx.id}')" class="p-1.5 text-slate-400 hover:text-indigo-600 rounded-lg hover:bg-slate-100" title="Modifica">
                                     <i data-lucide="pencil" class="w-4 h-4"></i>
                                 </button>
@@ -2106,6 +2301,146 @@
                 `;
             }).join('');
             lucide.createIcons();
+        };
+
+        function renderShiftChecksSection() {
+            const listEl = document.getElementById('shift-checks-list');
+            const countEl = document.getElementById('shift-checks-count');
+            if (!listEl) return;
+
+            const compFilter = document.getElementById('filter-company')?.value || 'all';
+            const checks = (state.shiftChecks || []).filter(c => compFilter === 'all' || c.companyId === compFilter);
+
+            if (countEl) countEl.textContent = `${checks.length} check`;
+
+            if (checks.length === 0) {
+                listEl.innerHTML = `<div class="p-6 text-center text-xs text-slate-400">Nessun cambio turno registrato.</div>`;
+                return;
+            }
+
+            listEl.innerHTML = checks.slice(0, 30).map(c => {
+                const compName = state.companies[c.companyId]?.name || `Azienda ${c.companyId}`;
+                return `
+                    <div class="p-3.5 flex items-start justify-between gap-3 ${c.flagged ? 'bg-rose-50/70' : 'hover:bg-slate-50'}">
+                        <div class="space-y-0.5 min-w-0">
+                            <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                                <span class="font-extrabold text-slate-900">${c.employee}</span>
+                                <span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-bold">${compName}</span>
+                                <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 font-semibold">${c.slot} · ${formatDateIT(c.date)} ${c.time || ''}</span>
+                                <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">Check ${c.checksCount || 3}/3 ✓</span>
+                                ${c.flagged ? `<span class="px-2 py-0.5 rounded-full bg-rose-600 text-white font-bold">Da Verificare</span>` : ''}
+                            </div>
+                            <p class="text-xs text-slate-600">${c.note || 'Check completato'}</p>
+                            <p class="text-[11px] font-semibold text-slate-500">Contanti contati: ${formatCurrency(c.cash)} · POS: ${formatCurrency(c.pos)}</p>
+                        </div>
+                        <button type="button" onclick="toggleShiftFlag('${c.id}')" class="shrink-0 text-[11px] font-bold px-2.5 py-1.5 rounded-lg border ${c.flagged ? 'bg-white text-rose-700 border-rose-300' : 'bg-slate-50 text-slate-600 border-slate-200'}">
+                            ${c.flagged ? 'Risolto' : 'Segnala'}
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        window.toggleShiftFlag = async (id) => {
+            const item = (state.shiftChecks || []).find(s => s.id === id);
+            if (!item) return;
+            const nextFlag = !item.flagged;
+            item.flagged = nextFlag;
+            renderShiftChecksSection();
+
+            if (isLocalFallback || !db || !currentUser) {
+                saveLocalFallbackState();
+                return;
+            }
+            try {
+                const ref = doc(db, 'artifacts', appId, 'public', 'data', 'shift_checks', id);
+                await updateDoc(ref, { flagged: nextFlag });
+            } catch (err) {
+                console.error(err);
+            }
+        };
+
+        function renderAnalyticsTables(periodTxs) {
+            const catBody = document.getElementById('analytics-categories-body');
+            if (catBody) {
+                const catMap = {};
+                periodTxs.filter(t => t.type === 'income' || t.type === 'expense').forEach(t => {
+                    const key = `${t.type}__${t.category}`;
+                    if (!catMap[key]) {
+                        catMap[key] = { type: t.type, category: t.category, count: 0, net: 0, total: 0 };
+                    }
+                    catMap[key].count += 1;
+                    catMap[key].net += (t.netAmount || 0);
+                    catMap[key].total += (t.totalAmount || 0);
+                });
+                const catRows = Object.values(catMap).sort((a, b) => b.total - a.total);
+                catBody.innerHTML = catRows.length
+                    ? catRows.map(r => `
+                        <tr class="hover:bg-slate-50">
+                            <td class="py-2 px-3 font-semibold text-slate-800">
+                                <span class="inline-block w-2 h-2 rounded-full mr-1.5 ${r.type === 'income' ? 'bg-emerald-500' : 'bg-rose-500'}"></span>
+                                ${r.category}
+                            </td>
+                            <td class="py-2 px-3 text-center text-slate-500">${r.count}</td>
+                            <td class="py-2 px-3 text-right text-slate-600">${formatCurrency(r.net)}</td>
+                            <td class="py-2 px-3 text-right font-bold ${r.type === 'income' ? 'text-emerald-600' : 'text-rose-600'}">${r.type === 'income' ? '+' : '-'} ${formatCurrency(r.total)}</td>
+                        </tr>
+                    `).join('')
+                    : `<tr><td colspan="4" class="py-4 px-3 text-center text-slate-400">Nessun movimento nel periodo</td></tr>`;
+            }
+
+            const supBody = document.getElementById('analytics-suppliers-body');
+            if (supBody) {
+                const supMap = {};
+                periodTxs.filter(t => t.type === 'expense' && t.supplier).forEach(t => {
+                    const name = t.supplier;
+                    if (!supMap[name]) {
+                        supMap[name] = { name, count: 0, unpaid: 0, total: 0 };
+                    }
+                    supMap[name].count += 1;
+                    supMap[name].total += (t.totalAmount || 0);
+                    if (t.paymentStatus === 'unpaid') supMap[name].unpaid += (t.totalAmount || 0);
+                });
+                const supRows = Object.values(supMap).sort((a, b) => b.total - a.total);
+                supBody.innerHTML = supRows.length
+                    ? supRows.map(s => `
+                        <tr class="hover:bg-slate-50">
+                            <td class="py-2 px-3 font-bold text-slate-800">${s.name}</td>
+                            <td class="py-2 px-3 text-center text-slate-500">${s.count}</td>
+                            <td class="py-2 px-3 text-right font-semibold ${s.unpaid > 0 ? 'text-amber-600' : 'text-slate-400'}">${s.unpaid > 0 ? formatCurrency(s.unpaid) : '—'}</td>
+                            <td class="py-2 px-3 text-right font-extrabold text-rose-600">${formatCurrency(s.total)}</td>
+                        </tr>
+                    `).join('')
+                    : `<tr><td colspan="4" class="py-4 px-3 text-center text-slate-400">Nessun fornitore registrato nel periodo</td></tr>`;
+            }
+        }
+
+        window.markTransactionAsPaid = async (id) => {
+            const tx = state.transactions.find(t => t.id === id);
+            if (!tx) return;
+            const todayStr = new Date().toISOString().split('T')[0];
+            const updatedFields = {
+                paymentStatus: 'paid',
+                paidDate: todayStr,
+                updatedAt: Date.now()
+            };
+
+            if (isLocalFallback || !db || !currentUser) {
+                tx.paymentStatus = 'paid';
+                tx.paidDate = todayStr;
+                saveLocalFallbackState();
+                renderCurrentView();
+                showToast('Fattura segnata come Pagata! Saldo cassa/banca aggiornato.', 'success');
+                return;
+            }
+
+            try {
+                const txDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'transactions', id);
+                await updateDoc(txDocRef, updatedFields);
+                showToast('Fattura saldata e sincronizzata sul Cloud!', 'success');
+            } catch (err) {
+                showToast('Errore durante l\'aggiornamento stato.', 'error');
+            }
         };
 
         // ==================== MODIFICA & ELIMINAZIONE MOVIMENTI ====================
@@ -2123,6 +2458,10 @@
             document.getElementById('edit-tx-desc').value = tx.description;
             document.getElementById('edit-tx-date').value = tx.date;
             document.getElementById('edit-tx-payment').value = tx.paymentMethod;
+            const statusEl = document.getElementById('edit-tx-status');
+            const dueEl = document.getElementById('edit-tx-due-date');
+            if (statusEl) statusEl.value = tx.paymentStatus || 'paid';
+            if (dueEl) dueEl.value = tx.dueDate || '';
             document.getElementById('edit-modal').classList.remove('hidden');
         };
 
@@ -2138,6 +2477,8 @@
             const supplier = resolveKnownSupplier(document.getElementById('edit-tx-supplier').value);
             const invoiceNumber = document.getElementById('edit-tx-inv-num').value.trim();
             const invoiceDate = document.getElementById('edit-tx-inv-date').value;
+            const paymentStatus = document.getElementById('edit-tx-status')?.value || 'paid';
+            const dueDate = paymentStatus === 'unpaid' ? (document.getElementById('edit-tx-due-date')?.value || '') : '';
 
             if (supplier) autoSaveNewSuppliers([supplier]);
 
@@ -2151,6 +2492,8 @@
                 supplier,
                 invoiceNumber,
                 invoiceDate,
+                paymentStatus,
+                dueDate,
                 description: document.getElementById('edit-tx-desc').value.trim(),
                 date: document.getElementById('edit-tx-date').value,
                 paymentMethod: document.getElementById('edit-tx-payment').value,
@@ -2187,7 +2530,7 @@
             document.getElementById('delete-modal').classList.add('hidden');
         };
 
-        document.getElementById('confirm-delete-btn').addEventListener('click', async () => {
+        document.getElementById('confirm-delete-btn')?.addEventListener('click', async () => {
             if (!pendingDeleteId) return;
             const idToDelete = pendingDeleteId;
             closeDeleteModal();
@@ -2205,9 +2548,85 @@
                 await deleteDoc(txDocRef);
                 showToast('Movimento eliminato dal Cloud.', 'info');
             } catch (err) {
-                showToast('Impossibile eliminare il movimento.', 'error');
+                console.error(err);
+                showToast('Errore durante l\'eliminazione.', 'error');
             }
         });
+
+        // ==================== CATEGORIE & FORNITORI ====================
+        function populateCategorySelects() {
+            const incSelect = document.getElementById('tx-income-category');
+            if (incSelect) {
+                const curInc = incSelect.value;
+                const incList = state.categories.income || [];
+                incSelect.innerHTML = incList.map(c => `<option value="${c}">${c}</option>`).join('');
+                if (incList.includes(curInc)) incSelect.value = curInc;
+            }
+
+            document.querySelectorAll('.exp-category').forEach(sel => {
+                const curVal = sel.value;
+                const expList = state.categories.expense || [];
+                sel.innerHTML = expList.map(c => `<option value="${c}">${c}</option>`).join('');
+                if (expList.includes(curVal)) sel.value = curVal;
+            });
+
+            const dashCatFilter = document.getElementById('filter-category');
+            if (dashCatFilter) {
+                const dashVal = dashCatFilter.value;
+                const allCats = [...new Set([...(state.categories.income || []), ...(state.categories.expense || [])])];
+                dashCatFilter.innerHTML = `<option value="all">Tutte le Categorie</option>` +
+                    allCats.map(c => `<option value="${c}">${c}</option>`).join('');
+                dashCatFilter.value = dashVal || 'all';
+            }
+        }
+
+        const normalizeSupplierKey = (n) => (n || '')
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-|-$/g, "");
+
+        function resolveKnownSupplier(rawName) {
+            const clean = (rawName || '').trim().replace(/\s+/g, ' ');
+            if (!clean) return '';
+            const key = normalizeSupplierKey(clean);
+            const existing = (state.suppliers || []).find(s => normalizeSupplierKey(s) === key);
+            return existing || clean;
+        }
+
+        function refreshSuppliersDatalist() {
+            const dl = document.getElementById('suppliers-datalist');
+            if (!dl) return;
+            const sorted = [...(state.suppliers || [])].sort((a, b) => a.localeCompare(b, 'it'));
+            dl.innerHTML = sorted.map(s => `<option value="${s.replace(/"/g, '&quot;')}">`).join('');
+        }
+
+        async function autoSaveNewSuppliers(supplierNames) {
+            let added = false;
+            const currentList = [...(state.suppliers || [])];
+            supplierNames.forEach(name => {
+                if (!name) return;
+                const key = normalizeSupplierKey(name);
+                if (key && !currentList.some(s => normalizeSupplierKey(s) === key)) {
+                    currentList.push(name);
+                    added = true;
+                }
+            });
+            if (!added) return;
+            state.suppliers = currentList.sort((a, b) => a.localeCompare(b, 'it'));
+            refreshSuppliersDatalist();
+            if (isLocalFallback || !db || !currentUser) {
+                saveLocalFallbackState();
+                return;
+            }
+            try {
+                const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'global');
+                await setDoc(settingsRef, { suppliers: state.suppliers }, { merge: true });
+            } catch (err) {
+                console.error("Errore salvataggio fornitori:", err);
+            }
+        }
 
         // ==================== IMPOSTAZIONI, FIREBASE & LINK CELLULARI ====================
         function refreshCompanyNamesUI() {
@@ -2222,8 +2641,10 @@
 
         function renderSettingsPage() {
             ['1', '2', '3'].forEach(id => {
-                document.getElementById(`set-comp-${id}-name`).value = state.companies[id]?.name || '';
-                document.getElementById(`set-comp-${id}-piva`).value = state.companies[id]?.piva || '';
+                const nameEl = document.getElementById(`set-comp-${id}-name`);
+                const pivaEl = document.getElementById(`set-comp-${id}-piva`);
+                if (nameEl) nameEl.value = state.companies[id]?.name || '';
+                if (pivaEl) pivaEl.value = state.companies[id]?.piva || '';
                 const cashEl = document.getElementById(`init-bal-${id}-cash`);
                 const bankEl = document.getElementById(`init-bal-${id}-bank`);
                 if (cashEl) cashEl.value = state.initialBalances?.[id]?.cash || 0;
@@ -2232,29 +2653,33 @@
 
             const savedCfg = getActiveFirebaseConfig();
             const statusSpan = document.getElementById('firebase-current-mode');
-            if (savedCfg && savedCfg.projectId) {
-                statusSpan.textContent = `Stato: Connesso al progetto "${savedCfg.projectId}"`;
-                statusSpan.className = 'text-xs font-bold text-emerald-600';
-            } else {
-                statusSpan.textContent = 'Stato: Non connesso (Solo memoria locale di questo browser)';
-                statusSpan.className = 'text-xs font-semibold text-amber-600';
+            if (statusSpan) {
+                if (savedCfg && savedCfg.projectId) {
+                    statusSpan.textContent = `Stato: Connesso al progetto "${savedCfg.projectId}"`;
+                    statusSpan.className = 'text-xs font-bold text-emerald-600';
+                } else {
+                    statusSpan.textContent = 'Stato: Non connesso (Solo memoria locale di questo browser)';
+                    statusSpan.className = 'text-xs font-semibold text-amber-600';
+                }
             }
 
             const catContainer = document.getElementById('categories-list-container');
-            catContainer.innerHTML = `
-                <div class="bg-emerald-50/50 border border-emerald-100 rounded-xl p-4">
-                    <h4 class="text-xs font-bold uppercase text-emerald-700 mb-2">Voci Entrata (+)</h4>
-                    <div class="flex flex-wrap gap-1.5">
-                        ${state.categories.income.map(c => `<span class="text-xs bg-white border border-emerald-200 text-slate-700 px-2.5 py-1 rounded-lg">${c}</span>`).join('')}
+            if (catContainer) {
+                catContainer.innerHTML = `
+                    <div class="bg-emerald-50/50 border border-emerald-100 rounded-xl p-4">
+                        <h4 class="text-xs font-bold uppercase text-emerald-700 mb-2">Voci Entrata (+)</h4>
+                        <div class="flex flex-wrap gap-1.5">
+                            ${state.categories.income.map(c => `<span class="text-xs bg-white border border-emerald-200 text-slate-700 px-2.5 py-1 rounded-lg">${c}</span>`).join('')}
+                        </div>
                     </div>
-                </div>
-                <div class="bg-rose-50/50 border border-rose-100 rounded-xl p-4">
-                    <h4 class="text-xs font-bold uppercase text-rose-700 mb-2">Voci Uscita (-)</h4>
-                    <div class="flex flex-wrap gap-1.5">
-                        ${state.categories.expense.map(c => `<span class="text-xs bg-white border border-rose-200 text-slate-700 px-2.5 py-1 rounded-lg">${c}</span>`).join('')}
+                    <div class="bg-rose-50/50 border border-rose-100 rounded-xl p-4">
+                        <h4 class="text-xs font-bold uppercase text-rose-700 mb-2">Voci Uscita (-)</h4>
+                        <div class="flex flex-wrap gap-1.5">
+                            ${state.categories.expense.map(c => `<span class="text-xs bg-white border border-rose-200 text-slate-700 px-2.5 py-1 rounded-lg">${c}</span>`).join('')}
+                        </div>
                     </div>
-                </div>
-            `;
+                `;
+            }
 
             const supContainer = document.getElementById('suppliers-list-container');
             if (supContainer) {
@@ -2519,6 +2944,86 @@
             showToast('File index.html definitivo scaricato! Caricalo su GitHub Pages per non perdere mai il collegamento.', 'success');
         };
 
+        window.exportFullBackupJSON = () => {
+            const payload = {
+                app: 'Grottino Contabilita Ordinaria',
+                exportedAt: new Date().toISOString(),
+                version: 2,
+                data: {
+                    adminPin: state.adminPin,
+                    companies: state.companies,
+                    initialBalances: state.initialBalances,
+                    categories: state.categories,
+                    suppliers: state.suppliers,
+                    transactions: state.transactions
+                }
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Grottino_Backup_Completo_${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 5000);
+            showToast('Backup completo (.json) scaricato!', 'success');
+        };
+
+        window.importFullBackupJSON = (event) => {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = async (e) => {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    const backupData = parsed.data || parsed;
+                    if (!backupData || !Array.isArray(backupData.transactions)) {
+                        throw new Error('Formato backup non valido');
+                    }
+                    if (backupData.adminPin) state.adminPin = backupData.adminPin;
+                    if (backupData.companies) state.companies = backupData.companies;
+                    if (backupData.initialBalances) state.initialBalances = backupData.initialBalances;
+                    if (backupData.categories) state.categories = backupData.categories;
+                    if (backupData.suppliers) state.suppliers = backupData.suppliers;
+                    state.transactions = backupData.transactions;
+
+                    refreshCompanyNamesUI();
+                    populateCategorySelects();
+                    refreshSuppliersDatalist();
+                    renderSettingsPage();
+
+                    if (isLocalFallback || !db || !currentUser) {
+                        saveLocalFallbackState();
+                        showToast(`Ripristinati ${state.transactions.length} movimenti dal backup!`, 'success');
+                        return;
+                    }
+
+                    const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'global');
+                    await setDoc(settingsRef, {
+                        adminPin: state.adminPin,
+                        companies: state.companies,
+                        initialBalances: state.initialBalances,
+                        categories: state.categories,
+                        suppliers: state.suppliers
+                    }, { merge: true });
+
+                    const txColRef = collection(db, 'artifacts', appId, 'public', 'data', 'transactions');
+                    await Promise.all(state.transactions.map(tx => {
+                        const { id, ...cleanTx } = tx;
+                        return addDoc(txColRef, cleanTx);
+                    }));
+                    showToast(`Backup ripristinato e sincronizzato sul Cloud (${state.transactions.length} movimenti)!`, 'success');
+                } catch (err) {
+                    console.error(err);
+                    showToast('File backup non valido o danneggiato.', 'error');
+                } finally {
+                    event.target.value = '';
+                }
+            };
+            reader.readAsText(file);
+        };
+
         window.exportConsolidatedCSV = () => {
             const { filtered: txs } = getFilteredTransactionsForDashboard();
             if (txs.length === 0) {
@@ -2541,7 +3046,7 @@
             const sortedTxs = [...txs].sort((a, b) => (a.date || '').localeCompare(b.date || ''));
             const incomes = sortedTxs.filter(t => t.type === 'income');
             const expenses = sortedTxs.filter(t => t.type === 'expense');
-            const deposits = sortedTxs.filter(t => t.type === 'deposit');
+            const deposits = sortedTxs.filter(t => t.type === 'deposit' || t.type === 'withdrawal');
 
             const lines = [];
             lines.push('sep=;');
@@ -2567,11 +3072,12 @@
             ['1', '2', '3'].forEach(id => {
                 const c = state.companies[id] || { name: `Azienda ${id}`, piva: '' };
                 const initCash = parseFloat(state.initialBalances?.[id]?.cash) || 0;
-                const cCashIn = incomes.filter(t => t.companyId === id && t.paymentMethod === 'Contanti').reduce((s, t) => s + (t.totalAmount || 0), 0);
-                const cPosIn = incomes.filter(t => t.companyId === id && t.paymentMethod !== 'Contanti').reduce((s, t) => s + (t.totalAmount || 0), 0);
-                const cCashOut = expenses.filter(t => t.companyId === id && t.paymentMethod === 'Contanti').reduce((s, t) => s + (t.totalAmount || 0), 0);
-                const cDep = deposits.filter(t => t.companyId === id).reduce((s, t) => s + (t.totalAmount || 0), 0);
-                const cCashBal = initCash + cCashIn - cCashOut - cDep;
+                const cCashIn = incomes.filter(t => t.companyId === id && t.paymentMethod === 'Contanti' && t.paymentStatus !== 'unpaid').reduce((s, t) => s + (t.totalAmount || 0), 0);
+                const cPosIn = incomes.filter(t => t.companyId === id && t.paymentMethod !== 'Contanti' && t.paymentStatus !== 'unpaid').reduce((s, t) => s + (t.totalAmount || 0), 0);
+                const cCashOut = expenses.filter(t => t.companyId === id && t.paymentMethod === 'Contanti' && t.paymentStatus !== 'unpaid').reduce((s, t) => s + (t.totalAmount || 0), 0);
+                const cDep = sortedTxs.filter(t => t.companyId === id && t.type === 'deposit').reduce((s, t) => s + (t.totalAmount || 0), 0);
+                const cWith = sortedTxs.filter(t => t.companyId === id && t.type === 'withdrawal').reduce((s, t) => s + (t.totalAmount || 0), 0);
+                const cCashBal = initCash + cCashIn - cCashOut - cDep + cWith;
                 const cIn = incomes.filter(t => t.companyId === id).reduce((s, t) => s + (t.totalAmount || 0), 0);
                 const cOut = expenses.filter(t => t.companyId === id).reduce((s, t) => s + (t.totalAmount || 0), 0);
                 lines.push(rowLine([
@@ -2580,7 +3086,7 @@
                     fmtNumIT(initCash),
                     fmtNumIT(cCashIn),
                     fmtNumIT(cCashOut),
-                    fmtNumIT(cDep),
+                    fmtNumIT(cDep - cWith),
                     fmtNumIT(cCashBal),
                     fmtNumIT(cPosIn),
                     fmtNumIT(cIn),
@@ -2644,6 +3150,8 @@
                 escCsv('Fornitore'),
                 escCsv('N. Fattura'),
                 escCsv('Data Fattura'),
+                escCsv('Stato Pagamento'),
+                escCsv('Scadenza'),
                 escCsv('Categoria'),
                 escCsv('Descrizione / Nota'),
                 escCsv('Metodo Pagamento'),
@@ -2663,6 +3171,8 @@
                         escCsv(t.supplier || ''),
                         escCsv(t.invoiceNumber || ''),
                         escCsv(t.invoiceDate ? formatDateIT(t.invoiceDate) : ''),
+                        escCsv(t.paymentStatus === 'unpaid' ? 'Da Pagare' : 'Pagata'),
+                        escCsv(t.dueDate ? formatDateIT(t.dueDate) : ''),
                         escCsv(t.category),
                         escCsv(t.description),
                         escCsv(t.paymentMethod),
@@ -2677,7 +3187,7 @@
                 const expGrossTot = expenses.reduce((s, t) => s + (t.totalAmount || 0), 0);
                 lines.push(rowLine([
                     escCsv('TOTALE SPESE PERIODO'),
-                    '', '', '', '', '', '', '',
+                    '', '', '', '', '', '', '', '', '',
                     fmtNumIT(expNetTot),
                     '',
                     fmtNumIT(expVatTot),
@@ -2687,31 +3197,32 @@
             lines.push('');
             lines.push('');
 
-            // ==================== SEZIONE 4: VERSAMENTI CONTANTI IN BANCA & SALDO FINALE ====================
+            // ==================== SEZIONE 4: GIROCONTI CASSA <-> BANCA & SALDO FINALE ====================
             if (deposits.length > 0) {
-                lines.push(rowLine([escCsv(`=== 4. VERSAMENTI CONTANTI IN BANCA (${deposits.length} movimenti - detratti dalla cassa) ===`)]));
-                lines.push(rowLine([escCsv('Data'), escCsv('Azienda'), escCsv('Descrizione'), escCsv('Importo Versato (EUR)')]));
+                lines.push(rowLine([escCsv(`=== 4. GIROCONTI CASSA <-> BANCA (${deposits.length} movimenti) ===`)]));
+                lines.push(rowLine([escCsv('Data'), escCsv('Azienda'), escCsv('Operazione'), escCsv('Descrizione'), escCsv('Importo (EUR)')]));
                 deposits.forEach(t => {
                     lines.push(rowLine([
                         escCsv(formatDateIT(t.date)),
                         escCsv(state.companies[t.companyId]?.name || `Azienda ${t.companyId}`),
+                        escCsv(t.type === 'withdrawal' ? 'Prelievo Banca -> Cassa' : 'Versamento Cassa -> Banca'),
                         escCsv(t.description),
                         fmtNumIT(t.totalAmount)
                     ]));
                 });
-                const depTot = deposits.reduce((s, t) => s + (t.totalAmount || 0), 0);
-                lines.push(rowLine([escCsv('TOTALE VERSAMENTI IN BANCA'), '', '', fmtNumIT(depTot)]));
                 lines.push('');
                 lines.push('');
             }
 
             const totInGross = incomes.reduce((s, t) => s + (t.totalAmount || 0), 0);
-            const totCashInGross = incomes.filter(t => t.paymentMethod === 'Contanti').reduce((s, t) => s + (t.totalAmount || 0), 0);
-            const totPosInGross = incomes.filter(t => t.paymentMethod !== 'Contanti').reduce((s, t) => s + (t.totalAmount || 0), 0);
-            const totCashOutGross = expenses.filter(t => t.paymentMethod === 'Contanti').reduce((s, t) => s + (t.totalAmount || 0), 0);
-            const totDepGross = deposits.reduce((s, t) => s + (t.totalAmount || 0), 0);
+            const totCashInGross = incomes.filter(t => t.paymentMethod === 'Contanti' && t.paymentStatus !== 'unpaid').reduce((s, t) => s + (t.totalAmount || 0), 0);
+            const totPosInGross = incomes.filter(t => t.paymentMethod !== 'Contanti' && t.paymentStatus !== 'unpaid').reduce((s, t) => s + (t.totalAmount || 0), 0);
+            const totCashOutGross = expenses.filter(t => t.paymentMethod === 'Contanti' && t.paymentStatus !== 'unpaid').reduce((s, t) => s + (t.totalAmount || 0), 0);
+            const totDepGross = sortedTxs.filter(t => t.type === 'deposit').reduce((s, t) => s + (t.totalAmount || 0), 0);
+            const totWithGross = sortedTxs.filter(t => t.type === 'withdrawal').reduce((s, t) => s + (t.totalAmount || 0), 0);
             const initCashAll = ['1', '2', '3'].reduce((s, id) => s + (parseFloat(state.initialBalances?.[id]?.cash) || 0), 0);
             const totOutGross = expenses.reduce((s, t) => s + (t.totalAmount || 0), 0);
+            const totUnpaidGross = expenses.filter(t => t.paymentStatus === 'unpaid').reduce((s, t) => s + (t.totalAmount || 0), 0);
             const totVatDebit = incomes.reduce((s, t) => s + (t.vatAmount || 0), 0);
             const totVatCredit = expenses.reduce((s, t) => s + (t.vatAmount || 0), 0);
 
@@ -2719,9 +3230,11 @@
             lines.push(rowLine([escCsv('Voce'), escCsv('Importo (EUR)')]));
             lines.push(rowLine([escCsv('Totale Incassi Contanti (+)'), fmtNumIT(totCashInGross)]));
             lines.push(rowLine([escCsv('Totale Incassi Elettronici / POS (+)'), fmtNumIT(totPosInGross)]));
-            lines.push(rowLine([escCsv('Totale Spese Contanti (-)'), fmtNumIT(totCashOutGross)]));
+            lines.push(rowLine([escCsv('Totale Spese Contanti Pagate (-)'), fmtNumIT(totCashOutGross)]));
             lines.push(rowLine([escCsv('Totale Versamenti Contanti in Banca (-)'), fmtNumIT(totDepGross)]));
-            lines.push(rowLine([escCsv('Saldo Netto Cassa Contanti (incl. Cassa Iniziale)'), fmtNumIT(initCashAll + totCashInGross - totCashOutGross - totDepGross)]));
+            lines.push(rowLine([escCsv('Totale Prelievi Banca verso Cassa (+)'), fmtNumIT(totWithGross)]));
+            lines.push(rowLine([escCsv('Saldo Netto Cassa Contanti (incl. Cassa Iniziale)'), fmtNumIT(initCashAll + totCashInGross - totCashOutGross - totDepGross + totWithGross)]));
+            lines.push(rowLine([escCsv('Totale Fatture/Spese Da Pagare (Sospese)'), fmtNumIT(totUnpaidGross)]));
             lines.push(rowLine([escCsv('Totale Incassi Complessivi (+)'), fmtNumIT(totInGross)]));
             lines.push(rowLine([escCsv('Totale Spese Complessive (-)'), fmtNumIT(totOutGross)]));
             lines.push(rowLine([escCsv('Differenza Operativa (Entrate - Spese)'), fmtNumIT(totInGross - totOutGross)]));
